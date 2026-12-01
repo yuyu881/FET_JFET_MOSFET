@@ -3,7 +3,38 @@
 .principle-page{font-size:16px;line-height:1.65}.principle-page h2{color:#3a1a5c;font-size:23px;margin:4px 0 16px}.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.principle-grid article{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e0d0f0;border-radius:10px;padding:16px}.principle-grid h3{color:#5a2d82;margin:0}.canvas-stage .principle-grid svg{width:100%;height:auto;aspect-ratio:2 / 1;flex:none;display:block;font-family:Microsoft JhengHei,sans-serif;font-size:16px}.principle-grid article p{position:static;margin:12px 0 0;line-height:1.7;overflow-wrap:anywhere}.principle-summary{clear:both;padding:16px;background:#f5f0fc;margin:14px 0}.practice-link{display:inline-block;background:#5a2d82;color:#fff!important;text-decoration:none;padding:9px 14px;border-radius:7px;font-size:14px;font-weight:700}.practice-link:focus-visible{outline:3px solid #26734d;outline-offset:3px}@media(max-width:700px){.principle-grid{grid-template-columns:1fr}}
 
 :root{font-family:"Microsoft JhengHei",sans-serif;color:#333;background:#f0f2f5;color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}header{padding:14px 20px;background:linear-gradient(135deg,#3a1a5c,#5a2d82);color:white;display:flex;align-items:center;justify-content:space-between;gap:16px}header small{font-size:10px;letter-spacing:1.6px;color:#ede0ff}h1{font-size:23px;margin:3px 0}header a{color:#fff;text-decoration:none;border:1px solid #ffffff80;padding:9px;border-radius:6px}main{width:100%;max-width:1800px;margin:auto;padding:12px 20px;flex:1}.intro{margin:0 0 12px;color:#63566f;font-size:14px}.workbench{display:grid;grid-template-columns:1.1fr .85fr 1fr;gap:12px;align-items:stretch}.panel{background:#fff;border:1px solid #e0d0f0;border-radius:10px;padding:14px;min-width:0}h2{font-size:16px;color:#5a2d82;margin:0 0 10px}.panel-heading{display:flex;justify-content:space-between;gap:8px}.panel-heading span{font-size:12px;color:#63566f}.caption{font-size:12px;color:#68616f;margin:4px 0;line-height:1.6}svg{width:100%;display:block}.device-panel svg{height:280px}.meter-panel svg{height:215px}.meter-panel p{font-size:14px;line-height:1.6}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}th{background:#f5f0fc;color:#3a1a5c;text-align:left}th,td{padding:10px 5px;border-bottom:1px solid #ede0ff;overflow-wrap:anywhere}.record-matrix th,.record-matrix td{text-align:center}.record-matrix th:first-child{width:70px}.record-matrix td.current{box-shadow:inset 0 0 0 2px #5a2d82}tbody tr.current{background:#f5f0fc}.reading-on{color:#26734d;font-weight:700}.reading-off{color:#68616f}.workflow{padding:12px 0;border-bottom:2px solid #e0d0f0}.workflow p{font-size:14px;line-height:1.6;margin:6px 0 10px}.controls{margin-top:12px;padding:0 14px}.control-row{display:grid;grid-template-columns:85px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ede0ff}.control-row:last-child{border:0}.control-row h2{margin:0}.buttons{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;font-size:14px;border:1px solid #e0d0f0;border-radius:7px;padding:9px 13px;background:#fff;color:#3a1a5c;cursor:pointer}button:hover{background:#f5f0fc}button.selected{background:#ede0ff;border-color:#5a2d82;font-weight:700}button.primary{background:#5a2d82;color:#fff}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #26734d;outline-offset:2px}.pair{border-left:3px solid #a12b35}.red{color:#a12b35}.black{color:#111827}.result{margin-top:12px;line-height:1.7}.result p{margin:5px 0}.model-note{font-size:12px;color:#68616f}footer{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;padding:10px 12px;font-size:11px;color:#68616f;border-top:1px solid #e0d0f0}@media(max-width:1000px){.workbench{grid-template-columns:1fr 1fr}.record-panel{grid-column:1/-1}}@media(max-width:600px){header{padding:12px;flex-wrap:wrap}h1{font-size:20px}main{padding:12px}.workbench{grid-template-columns:1fr}.record-panel{grid-column:auto}.device-panel svg{height:240px}.control-row{grid-template-columns:1fr;gap:8px}.buttons{gap:6px}button{padding:9px;font-size:13px}}
-</style></head><body><header><div><small>YUCS · ELECTRONICS LAB</small><h1>FET 接腳量測實作</h1></div><a href="./index.html#8">← 返回 P8 量測原理</a></header><main><p class="intro">第一階段：找出 G。第二階段：只量另外兩腳，確認通道與導通方向。接腳名稱預設隱藏。</p><section class="workbench"><div class="panel device-panel"><div class="panel-heading"><h2 id="deviceTitle"></h2><span id="typeLabel"></span></div><div id="deviceDrawing"></div><p class="caption">TO-92 平面朝自己，三腳等距；先看腳號 1、2、3；可按「顯示接腳名稱」核對答案。</p></div><div class="panel meter-panel"><h2>電表讀值</h2><div id="meter"></div><p id="connection" role="status"></p><p id="chargeState"></p></div><div class="panel record-panel"><h2>量測紀錄</h2><div id="records"></div><p class="caption">紅－黑：紅棒接前一腳、黑棒接後一腳；黑－紅則交換。</p><details id="firstStage" hidden><summary>查看第一階段紀錄</summary><div id="firstRecords"></div></details></div></section><section class="panel controls" aria-label="量測操作"><div id="workflow" class="workflow"></div><div class="control-row"><h2>① 元件</h2><div id="devices" class="buttons"></div></div><div class="control-row"><h2>② 電表</h2><div id="meters" class="buttons"></div></div><div class="control-row"><h2>③ 量測</h2><div id="pairs" class="buttons"></div></div><div class="control-row"><h2>④ 操作</h2><div id="actions" class="buttons"></div></div></section><section class="panel result"><h2>觀察與判讀</h2><p id="conclusion" role="status"></p><p class="model-note">讀值與腳序為練習模型；實物接線前請查實際製造商與封裝資料表。可用顯示按鈕核對模型的接腳名稱。</p></section></main><footer><span>© __PAGES_BUILD_YEAR__ yucs. 版權所有。</span><span>程式部署時間：<time datetime="__PAGES_BUILD_DATETIME__">__PAGES_BUILD_TIME__</time></span></footer><script>(function practiceApp() {
+/* YMHS shell with a dark instrument surface for the physical diagrams. */
+.canvas-stage{background-color:#f0f2f5;background-image:none}
+.canvas-stage > svg{font-family:"Microsoft JhengHei","Segoe UI",sans-serif}
+.canvas-stage svg [marker-end],.canvas-stage svg [marker-start]{filter:none}
+.pane-selector{display:flex;justify-content:center;gap:4px;padding:5px;background:#f5f0fc;border-bottom:1px solid #e0d0f0}
+.pane-selector[hidden]{display:none}
+.pane-selector button{border-radius:5px;padding:5px 16px;font-size:12px}
+.pane-selector [aria-pressed=true]{background:#5a2d82;color:white}
+.canvas-stage svg.review-symbol{height:74px;width:100%;display:block;margin:0 auto 4px}
+.canvas-stage .principle-grid svg{background:transparent}
+.video-library{width:100%;padding:12px}
+.video-library video{display:block;width:100%;max-height:355px;border-radius:9px;background:#142231}
+.video-library h3{margin:18px 0 8px;color:#3a1a5c}
+.guide-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.guide-gallery article{background:#fff;border:1px solid #dcd5e4;border-radius:9px;overflow:hidden}
+.guide-gallery a{display:block;text-decoration:none}
+.guide-cover img{display:block;width:100%;aspect-ratio:1.8;object-fit:contain;background:#182839}
+.guide-cover strong,.legacy-diagram{display:block;padding:8px 10px 2px;color:#3a1a5c;font-size:13px}
+.legacy-diagram{font-size:12px;padding:3px 10px 10px;color:#645174;text-decoration:underline!important}
+.esd-pulse{fill:none;stroke:#d28c26;stroke-width:4;stroke-linecap:round;stroke-dasharray:.18 1;animation:discharge-path .65s ease-out both}
+.esd-pulse.protected{stroke:#128574}
+@keyframes discharge-path{from{stroke-dashoffset:.18}to{stroke-dashoffset:-1}}
+.guide-gallery a:hover strong{text-decoration:underline}
+.device-panel #deviceDrawing,.meter-panel #meter{background:linear-gradient(135deg,#f1f4f6,#e8eef1);border:1px solid #dbe1e6;border-radius:9px;margin:10px 0}
+#deviceDrawing svg,#meter svg{display:block;width:100%;height:clamp(175px,23vh,265px);margin:0 auto}
+footer span{display:inline-block;margin:2px 6px}
+@media(max-width:640px){
+ .guide-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .canvas-stage svg.review-symbol{height:45px}
+ .media-viewport{height:clamp(550px,150vw,700px);min-height:550px}
+}
+</style></head><body><header><div><small>YUCS · ELECTRONICS LAB</small><h1>FET 接腳量測實作</h1></div><a href="./index.html#8">← 返回 P8 量測原理</a></header><main><p class="intro">第一階段：找出 G。第二階段：只量另外兩腳，確認通道與導通方向。接腳名稱預設隱藏。</p><section class="workbench"><div class="panel device-panel"><div class="panel-heading"><h2 id="deviceTitle"></h2><span id="typeLabel"></span></div><div id="deviceDrawing"></div><p class="caption">TO-92 平面朝自己，三腳等距；先看腳號 1、2、3；可按「顯示接腳名稱」核對答案。</p></div><div class="panel meter-panel"><h2>電表讀值</h2><div id="meter"></div><p id="connection" role="status"></p><p id="chargeState"></p></div><div class="panel record-panel"><h2>量測紀錄</h2><div id="records"></div><p class="caption">紅－黑：紅棒接前一腳、黑棒接後一腳；黑－紅則交換。</p><details id="firstStage" hidden><summary>查看第一階段紀錄</summary><div id="firstRecords"></div></details></div></section><section class="panel controls" aria-label="量測操作"><div id="workflow" class="workflow"></div><div class="control-row"><h2>① 元件</h2><div id="devices" class="buttons"></div></div><div class="control-row"><h2>② 電表</h2><div id="meters" class="buttons"></div></div><div class="control-row"><h2>③ 量測</h2><div id="pairs" class="buttons"></div></div><div class="control-row"><h2>④ 操作</h2><div id="actions" class="buttons"></div></div></section><section class="panel result"><h2>觀察與判讀</h2><p id="conclusion" role="status"></p><p class="model-note">讀值與腳序為練習模型；實物接線前請查實際製造商與封裝資料表。可用顯示按鈕核對模型的接腳名稱。</p></section></main><footer><span>© __PAGES_BUILD_YEAR__ yucs. 版權所有。</span><span>程式部署時間：<time datetime="__PAGES_BUILD_DATETIME__">__PAGES_BUILD_TIME__</time></span><span>教學模擬，實測請依元件與電表規格。</span></footer><script>(function practiceApp() {
   'use strict';
   const devices = {
     k30a:{name:'2SK30A',type:'N 通道 JFET',kind:'njfet',g:2,d:3,s:1,r:480},
@@ -38,15 +69,241 @@
     }
     state.records[red+'-'+black]={text,on};
   }
+// SVG components shared by the textbook and the practice bench.
+const art = {
+  ink: '#182839', white: '#f5f8fb', muted: '#abc1d2', blue: '#57c4f1',
+  holes: '#ffb587', depletion: '#e7c887', violet: '#bba2dc'
+};
+function label(x,y,value,size=14,color=art.white,anchor='start',weight=550) {
+  return `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}">${value}</text>`;
+}
+function trace(d,color,width=2,extra='') {
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+}
+function rect(x,y,w,h,fill,r=0) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+}
+function materialDefs() {
+  function grad(id,stops) {
+    return `<linearGradient id="${id}" x2=".85" y2="1">${stops.map(([at,c])=>`<stop offset="${at}%" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  }
+  return '<defs>'+grad('artMetal',[[0,'#c9d7df'],[30,'#eef5f6'],[49,'#a3b6c4'],[100,'#607785']])+
+    grad('artResin',[[0,'#535963'],[18,'#363d47'],[66,'#222832'],[100,'#101720']])+
+    grad('artN',[[0,'#a8e4f2'],[100,'#478fab']])+grad('artP',[[0,'#f4cbbd'],[100,'#cc927f']])+
+    grad('artLcd',[[0,'#a8baaa'],[42,'#dce7c9'],[100,'#b7c7ad']])+
+    '<pattern id="artGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#9db6d0" opacity=".12"/></pattern>'+
+    '<pattern id="artHatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-2 2l4 -4 M0 7l7 -7 M5 9l4 -4" stroke="#855d32" opacity=".39"/></pattern></defs>';
+}
+function panel(w,title,sub) {
+  return rect(18,16,w,518,art.ink,14)+rect(18,16,w,518,'url(#artGrid)',14)+
+    label(42,56,title,23,art.white,'start',730)+label(43,83,sub,14,art.muted);
+}
+function charge(x,y,kind,r=5) {
+  const hue=kind==='hole'?'#b85217':kind==='current'?'#d64d56':'#126b9b';
+  if(kind==='current') return `<path d="M${x-4} ${y}l4 -4 4 4 -4 4Z" fill="${hue}" stroke="#fff"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${hue}" stroke="#ecf9ff" stroke-width="1"/>`+
+    trace(`M${x-r*.48} ${y}h${r*.96}`,'#fff',1.2)+(kind==='hole'?trace(`M${x} ${y-r*.48}v${r*.96}`,'#fff',1.2):'');
+}
+// Each lane carries evenly spaced markers. Only transforms change between frames.
+function lane(x1,y1,x2,y2,count,kind,rate=.28,sweep=false) {
+  if(count<=0) return '';
+  return Array.from({length:count},(_,i)=>{
+    const phase=(i+.5)/count;
+    return `<g data-motion="${[x1,y1,x2-x1,y2-y1,phase,rate,Number(sweep)].join(',')}" transform="translate(${x1+(x2-x1)*phase} ${y1+(y2-y1)*phase})">${charge(0,0,kind)}</g>`;
+  }).join('');
+}
+function introScene(fam,n) {
+  const junction=fam==='jfet', enhancement=fam==='emos';
+  const current=lane(58,178,162,178,3,'current',.42)+lane(210,120,210,145,2,'current',.52);
+  return panel(420,'兩種控制方式','比較主動區的 NPN 與正常偏壓下的 FET')+
+    label(43,121,'NPN',15,art.violet)+trace('M57 178H164 M164 149V207 M164 161L210 134V111 M164 193L210 221V241',art.white,3)+
+    '<path d="m203 217 -14 -3 6 -9Z" fill="#f5f8fb"/>'+current+
+    label(59,163,'B',13)+label(222,127,'C',13)+label(222,237,'E',13)+label(267,173,'基極電流 Iᴮ',17)+label(267,199,'I꜀ ≈ β Iᴮ',16,art.muted)+
+    trace('M42 262H414','#435467',1)+label(43,296,(n?'N':'P')+' 通道 '+({jfet:'JFET',dmos:'D-MOSFET',emos:'E-MOSFET'})[fam],18)+
+    rect(154,320,56,135,n?'url(#artN)':'url(#artP)',4)+
+    (junction?rect(132,351,32,70,n?'url(#artP)':'url(#artN)',4):
+    rect(129,348,13,74,'url(#artMetal)',2)+rect(142,348,12,74,art.depletion))+
+    trace('M66 385H132 M180 320v-12 M180 455v15',art.white,2)+label(65,370,'G')+label(196,317,'D')+label(196,473,'S')+
+    (enhancement?trace('M160 331V444',n?'#16789c':'#bb6736',4):'')+
+    lane(enhancement?160:181,445,enhancement?160:181,330,4,n?'electron':'hole')+
+    label(242,357,junction?'逆偏 PN 接面':'SiO₂ 絕緣閘極',17)+
+    label(242,386,enhancement?'偏壓形成反轉層':'元件已有通道',15,art.muted)+
+    label(242,415,n?'電子由 S 移向 D':'電洞由 S 移向 D',15,art.muted)+
+    label(43,507,'剖面為導通示意，符號箭頭請對照右圖。',14,art.muted);
+}
+function junctionScene({n=true,vgs,id,top,bottom,pinch=false,leak=false,flow='carrier',vds}) {
+  const mid=236, left=133,right=339,y1=146,y2=397;
+  const opening=v=>Math.max(0,Math.min(1,v))*86;
+  const a=opening(top),b=opening(bottom);
+  const edge=(side)=>`M${side<0?left:right} ${y1} H${mid+side*a} Q${mid+side*a} 218 ${mid+side*(a+b)/2} 274 T${mid+side*b} ${y2} H${side<0?left:right} Z`;
+  let fig=panel(446,vds===undefined?'接面控制通道':'汲極端的局部夾止',`${n?'N':'P'} 通道 JFET　·　VGS = ${vgs.toFixed(1)} V`)+
+    rect(left,124,right-left,298,n?'url(#artN)':'url(#artP)',4)+
+    '<path d="m339 124 10 -7v296l-10 9Z" fill="#456a80"/>'+
+    [-1,1].map(s=>`<path d="${edge(s)}" fill="${art.depletion}"/><path d="${edge(s)}" fill="url(#artHatch)"/>`).join('')+
+    rect(107,177,27,191,n?'url(#artP)':'url(#artN)',5)+rect(338,177,27,191,n?'url(#artP)':'url(#artN)',5)+
+    trace('M66 272h41 M365 272h23',art.muted,3)+label(52,278,'G',17)+
+    rect(184,113,104,12,'url(#artMetal)',2)+rect(184,422,104,12,'url(#artMetal)',2)+
+    label(237,105,'D　汲極',15,art.white,'middle')+label(237,455,'S　源極',15,art.white,'middle');
+  if(vds!==undefined) {
+    [vds,vds/2,0].forEach((v,i)=>{const y=152+i*121;fig+=trace(`M365 ${y}h13`,art.muted)+label(385,y+5,v.toFixed(1)+' V',13,art.muted);});
+  }
+  if(pinch) fig+=rect(mid-6,125,12,34,'#f4ae5299',4);
+  if(id>.001&&!leak) {
+    const count=Math.min(10,Math.max(2,Math.ceil(id*.8)));
+    const offset=Math.min(6,Math.min(a,b)*.28);
+    if(flow!=='conv') fig+=lane(mid-offset,415,mid-offset,128,count,n?'electron':'hole',.23+id*.02,pinch);
+    if(flow!=='carrier') fig+=lane(mid+offset,n?128:415,mid+offset,n?415:128,count,'current',.23+id*.02);
+  }
+  if(leak) fig+=lane(n?73:194,272,n?194:73,272,4,'current');
+  const caption=leak?'閘極接面順偏，出現閘極電流。':!b&&!a?'截止：空乏區閉合，模型電流為零。':pinch?'局部夾止：載子仍可穿越汲極端高電場。':'斜線為空乏區，中間保留導電通道。';
+  return fig+label(41,488,caption,15)+label(41,512,flow==='both'?'圓形為載子，紅色菱形為傳統電流。':flow==='conv'?'紅色菱形表示傳統電流。':'帶符號的圓點表示多數載子。',13,art.muted);
+}
+function led(x,y,intensity) {
+  const light=Math.max(0,Math.min(1,intensity));
+  return `<g transform="translate(${x} ${y})">`+
+    (light?`<circle r="29" fill="url(#ledGlowRed)" opacity="${.28+.72*light}"/>`:'')+
+    trace('M-5 9v13 M5 9v13','#aebac4',3)+
+    `<path d="M-11 9V-3a11 11 0 0122 0V9h2v5h-26V9Z" fill="${light?'#cf4949':'#623f4c'}" stroke="#d8aba5"/>`+
+    trace('M-6 -4q0 -5 5 -6','#fff',2,'opacity=".7"')+'</g>';
+}
+function mosScene({depletion,vgs,thickness,id,pinout=false}) {
+  const t=Math.max(0,Math.min(33,thickness*.55));
+  let fig=panel(474,depletion?'預建通道的載子濃度':'閘極下方的反轉層',`N 通道 ${depletion?'D':'E'}-MOSFET　·　VGS = ${vgs.toFixed(1)} V`)+
+    '<path d="m57 203 15 -11h355l-13 11Z" fill="#edc9b9"/><path d="m414 203 13 -11v129l-13 11Z" fill="#ad7666"/>'+
+    rect(57,203,357,129,'url(#artP)',2)+
+    '<path d="M64 203h78v38q0 21 -21 21H64Z M332 203h76v59h-55q-21 0 -21 -21Z" fill="url(#artN)" stroke="#527b8c"/>'+
+    (vgs>0?rect(142,203,190,Math.min(62,15+vgs*9),'#f0d3a6'):'')+
+    (depletion?trace('M141 204v19h191v-19','#34748d',1,'stroke-dasharray="4 3"'):'')+
+    (t>0?rect(139,203,196,t,'#62c9eb'):'')+
+    rect(135,190,204,13,art.depletion,1)+rect(144,172,185,18,'url(#artMetal)',2)+
+    rect(72,193,65,10,'url(#artMetal)',1)+rect(337,193,64,10,'url(#artMetal)',1)+
+    trace('M104 193v-40 M370 193v-40 M236 171v-40',art.muted,2)+
+    label(104,143,'S',19,art.white,'middle')+label(370,143,'D',19,art.white,'middle')+label(236,122,'G',19,art.white,'middle')+
+    label(100,243,'N⁺',19,art.ink,'middle')+label(369,243,'N⁺',19,art.ink,'middle')+
+    label(236,309,'P 型基底',17,art.ink,'middle')+label(236,165,'SiO₂ 氧化層',13,art.muted,'middle')+
+    (id>.001?lane(127,204+t*.42,346,204+t*.42,Math.min(11,Math.max(2,Math.ceil(id))),'electron',.22+id*.018):'');
+  const holes=Array.from({length:6},(_,i)=>charge(154+i*33,Math.max(222+t,232+Math.min(49,Math.max(0,vgs)*12))+(i%2)*5,'hole',4)).join('');
+  fig+=holes+trace('M43 355H464','#405365',1);
+  if(pinout) {
+    fig+='<g transform="translate(70 371) scale(.37)">'+packageDrawing('BS170',[1,2,3].map((n)=>['D','G','S'][n-1]),null,null)+'</g>'+
+      label(201,404,'BS170 · TO-92',19)+label(201,434,'平面朝前　1 D　2 G　3 S',15)+label(201,465,'以 G–S 下拉電阻固定關斷狀態。',14,art.muted);
+  } else {
+    const summary=depletion?(vgs<=-4?'截止':vgs<0?'負偏壓使通道空乏':vgs===0?'零偏壓已有通道':'正偏壓增加通道電子'):(vgs===0?'表面尚未反轉':vgs<2?'電場排斥表面電洞':vgs===2?'剛達臨界電壓':'電子反轉層連接源、汲極');
+    fig+=label(45,399,summary,21)+label(45,432,`模型汲極電流　${id.toFixed(2)} mA`,16,art.muted)+
+      label(45,488,depletion?'藍色為導電通道，圓點表示移動電子。':'負載示意：電源 → 限流電阻 → LED → D。',14,art.muted);
+    if(!depletion) fig+=led(405,390,id/6)+label(405,438,id>.001?'LED 導通':'LED 熄滅',13,art.white,'middle');
+  }
+  return fig;
+}
+function packageDrawing(name,roles,red,black) {
+  let pins='';
+  for(let i=1;i<=3;i++) {
+    const x=100+(i-1)*60;
+    pins+=`<rect data-pin="${i}" x="${x-3}" y="117" width="6" height="90" rx="1" fill="url(#artMetal)" stroke="#8996a1"/>`+
+      `<text data-pin-label="${i}" x="${x}" y="238" text-anchor="middle" font-size="17" font-weight="650" fill="currentColor">${i}${roles?' '+roles[i-1]:''}</text>`;
+  }
+  function probe(pin,other,color,tone) {
+    if(!pin) return '';
+    const x=100+(pin-1)*60,side=pin<other?-1:1;
+    return `<g data-probe="${color}" transform="translate(${x} 184) scale(${side} 1)">`+
+      trace('M67 21q10 4 15 15t18 16',tone,4)+
+      '<path d="m0 0 27 4 -3 6Z" fill="url(#artMetal)" stroke="#768795" stroke-width=".7"/>'+
+      `<path d="m23 4 2 -5 6 1 -1 5 39 12q5 2 2 9l-45 -13 -2 4 -5 -2Z" fill="${tone}" stroke="#202932" stroke-width=".85"/>`+
+      trace('M34 9l30 8','#fff',1.4,'opacity=".48"')+'</g>';
+  }
+  return pins+'<path d="M69 128V61Q71 38 96 33Q153 21 213 30Q240 34 251 51V126l-10 12H81Z" fill="url(#artResin)" stroke="#111922" stroke-width="2"/>'+
+    '<path d="M77 58q81 -20 166 -4l-5 73H79Z" fill="#333a44"/>'+trace('M81 57q75 -15 151 -7','#76818c',1.6)+
+    label(160,87,name,20,'#e7e6df','middle',700)+label(160,111,'TO-92',12,'#bac0c2','middle')+
+    probe(black,red,'black','#273342')+probe(red,black,'red','#b73443');
+}
+
+
+function meterDrawing(analog,reading,mode) {
+  const name=analog?'指針式三用電表':'數位三用電表';
+  let face=rect(32,18,256,210,'#1d2c3b',26)+rect(39,22,242,200,'#414d53',20)+
+    trace('M53 48q0 -15 14 -15h187','#68777a',2);
+  if(analog) {
+    const cx=160,cy=142,r=94;
+    function point(deg,radius){const a=deg*Math.PI/180;return [cx+radius*Math.cos(a),cy-radius*Math.sin(a)];}
+    face+=rect(53,37,214,116,'#f2eee1',9)+trace('M73.5 105.3A94 94 0 0 1 246.5 105.3','#4f5854',1.2);
+    for(let i=0;i<=24;i++){
+      const angle=157-i*134/24,start=point(angle,r),end=point(angle,r-(i%4===0?9:4));
+      face+=trace('M'+start.join(' ')+'L'+end.join(' '),'#57625b',i%4===0?1.5:1);
+    }
+    const tip=point(reading?.on?63:157,89);
+    face+=label(65,128,'∞',14,'#43534e')+label(239,128,'0 Ω',12,'#43534e','middle')+
+      label(160,109,'Ω',16,'#57625b','middle')+trace('M160 142L'+tip.join(' '),'#a52e36',2)+
+      '<circle cx="160" cy="142" r="5" fill="#3a4343"/>';
+  } else {
+    face+=rect(55,43,210,92,'#182326',7)+rect(61,49,198,80,'url(#artLcd)',4)+
+      label(74,70,mode==='ohm'?'Ω　電阻':'二極體測試',11,'#455747')+
+      label(249,109,reading?.text||'— — —',reading?.text.length>7?18:33,'#203329','end',650);
+  }
+  const knobY=analog?179:170;
+  const knobAngle=analog||mode==='ohm'?34:-34;
+  face+=`<g transform="translate(160 ${knobY})"><circle r="23" fill="#223039" stroke="#758483"/><circle r="18" fill="#3b494f"/><g transform="rotate(${knobAngle})"><path d="M-4 -17H4V13H-4Z" fill="#49585e"/><path d="M0 -16v8" stroke="#f3e8d1" stroke-width="3"/></g></g>`+
+    label(65,190,'COM',11,'#e5ecec','middle')+label(249,190,'V Ω',11,'#e5ecec','middle')+
+    '<circle cx="65" cy="206" r="9" fill="#151b20" stroke="#829090"/><circle cx="249" cy="206" r="9" fill="#9c3441" stroke="#df8790"/>'+
+    label(128,knobY-20,'▷|',10,'#f2ebda','end')+label(193,knobY-20,'Ω',10,'#f2ebda');
+  return `<svg viewBox="0 0 320 246" role="img" aria-label="${name}，${reading?.text||'尚未量測'}">${materialDefs()}${face}</svg>`;
+}
+function principlePlate(mos) {
+  // N-channel, common three-terminal teaching model.
+  let body=rect(5,8,430,204,art.ink,12)+rect(5,8,430,204,'url(#artGrid)',12);
+  if(mos){
+    body+=trace('M77 118h39 M116 79v68 M132 76v20 M132 106v17 M132 133v18 M132 82h37V45h57 M132 144h37v35h57 M169 63h49v35 M218 119v44h-49',art.white,3)+
+      '<path d="m207 119 11 -19 11 19Z" fill="#ffbe8a"/>'+trace('M206 98h24',art.holes,3)+
+      label(65,124,'G',17)+label(234,51,'D',17)+label(234,185,'S',17)+
+      label(283,93,'N 通道',18)+label(283,122,'體二極體',16,art.muted)+label(283,149,'S → D',18,art.holes);
+  }else{
+    body+=rect(129,49,82,122,'url(#artN)',3)+rect(118,81,30,61,'url(#artP)',4)+
+      trace('M73 112h45 M170 49V33 M170 171v20',art.white,3)+label(56,116,'G')+label(182,38,'D')+label(182,196,'S')+
+      label(245,88,'N 通道',18)+label(245,118,'P 型閘極接面',15,art.holes)+label(245,148,'D、S 之間有通道',15,art.muted);
+  }
+  const prefix=mos?'principle-mos-':'principle-jfet-';
+  const content=(materialDefs()+body).replaceAll('id="art','id="'+prefix+'art').replaceAll('url(#art','url(#'+prefix+'art');
+  return `<svg viewBox="0 0 440 220" role="img" aria-label="${mos?'N-MOS 體二極體由源極通往汲極':'N-JFET 閘極接面與源汲通道'}">${content}</svg>`;
+}
+function plotGrid(x,y,width,height,stepX,stepY,originX=x) {
+  let d='';
+  for(let at=originX+Math.ceil((x-originX)/stepX)*stepX;at<=x+width;at+=stepX) d+=`M${at} ${y}v${height}`;
+  for(let at=y+height;at>=y;at-=stepY) d+=`M${x} ${at}h${width}`;
+  return rect(x,y,width,height,'#f4f8fa',4)+trace(d,'#dce6eb',1);
+}
+function bodyDiodeScene(reversed,channel,on,vgs) {
+  let body=rect(37,76,506,422,art.ink,12)+rect(37,76,506,422,'url(#artGrid)',12)+
+    label(59,115,'基底與源極的金屬跨接',21)+label(59,143,'N 通道 MOSFET 的剖面與等效路徑',14,art.muted)+
+    rect(72,222,430,106,'url(#artP)',3)+rect(82,222,67,54,'#d79582',2)+
+    rect(153,222,78,54,'url(#artN)',3)+rect(400,222,89,54,'url(#artN)',3)+
+    rect(87,211,138,11,'url(#artMetal)',1)+rect(407,211,75,11,'url(#artMetal)',1)+
+    rect(231,211,169,11,art.depletion)+rect(242,199,147,12,'url(#artMetal)',2)+
+    trace('M154 210v-30 M316 199v-19 M444 210v-30',art.muted,2)+
+    label(154,173,'S',17,art.white,'middle')+label(316,173,'G',17,art.white,'middle')+label(444,173,'D',17,art.white,'middle')+
+    label(115,252,'P⁺',16,art.ink,'middle')+label(190,252,'N⁺',16,art.ink,'middle')+label(441,252,'N⁺',16,art.ink,'middle')+
+    label(281,304,'P 型基底',16,art.ink,'middle');
+  if(channel) body+=rect(230,222,171,10,art.blue)+lane(reversed?400:231,227,reversed?231:400,227,5,'electron');
+  body+=trace('M112 396h151 M297 396h135',art.muted,3)+
+    '<path d="M263 376l34 20 -34 20Z" fill="#ffbf95"/>'+trace('M298 375v42',art.holes,3)+
+    label(97,403,'S',19,art.white,'end')+label(445,403,'D',19)+
+    (reversed?lane(119,396,428,396,7,'current'):'')+
+    label(60,462,reversed?'紅色菱形：順向電流經體二極體。':'正常接線時，體二極體承受逆向偏壓。',16,art.muted);
+  const high=reversed?'S':'D',ground=reversed?'D':'S';
+  body+=rect(559,76,325,422,'#f5f0fc',12)+label(583,115,'LED 負載測試',21,'#3a1a5c')+
+    label(590,158,'+5 V',16,'#3b4e60')+trace('M609 169v14 m0 28v20 M609 264v27','#586a79',2)+
+    rect(600,182,18,29,'#ceb186',3)+trace('M600 189h18 M600 201h18','#84634e',3)+label(640,201,'限流電阻　1 kΩ',16,'#37495a')+
+    led(609,245,on?1:0)+label(640,252,on?'LED 亮':'LED 滅',16,'#37495a')+
+    rect(586,292,48,54,art.ink,5)+label(610,314,high,15,art.white,'middle')+label(610,337,ground,15,art.white,'middle')+
+    trace('M609 346v14m-13 1h26m-22 5h18m-14 5h10','#586a79',2)+
+    label(650,320,reversed?'D、S 對調':'D、S 正確',16,'#37495a')+
+    label(584,420,'VGS = '+vgs.toFixed(1)+' V',18,'#3a1a5c')+
+    label(584,450,reversed?'關閉通道後，二極體仍可供電。':channel?'反轉層已形成。':'閘極關閉，負載熄滅。',15,'#37495a');
+  return body;
+}
+
+
   function deviceSvg(dev){
-    const pins=[1,2,3].map((pin,i)=>{
-      const x=100+i*60,role=pin===dev.g?'G':pin===dev.d?'D':'S';
-      return `<line data-pin="${pin}" x1="${x}" y1="150" x2="${x}" y2="215" stroke="#8a949b" stroke-width="5"/>`+
-        `<text data-pin-label="${pin}" x="${x}" y="244" text-anchor="middle" font-size="17" fill="#333">${pin}${state.showRoles?" ("+role+")":""}</text>`+
-        (state.red===pin?`<circle data-probe="red" cx="${x}" cy="200" r="10" fill="#dc2626" stroke="#fff" stroke-width="2"/>`:'')+
-        (state.black===pin?`<circle data-probe="black" cx="${x}" cy="200" r="10" fill="#111827" stroke="#fff" stroke-width="2"/>`:'');
-    }).join('');
-    return `<svg viewBox="0 0 320 270" role="img" aria-label="${dev.name} 接腳與探棒位置"><path d="M70 150 V90 A90 65 0 0 1 250 90 V150 Z" fill="#374151" stroke="#111827" stroke-width="3"/><path d="M70 90 H250" stroke="#111827" stroke-width="3"/><text x="160" y="90" text-anchor="middle" fill="#fff" font-size="13">TO-92 平面朝自己</text><text x="160" y="122" text-anchor="middle" fill="#fde047" font-size="18" font-weight="700">${dev.name}</text>${pins}</svg>`;
+    const roles=state.showRoles?[1,2,3].map(i=>i===dev.g?'G':i===dev.d?'D':'S'):null;
+    return '<svg viewBox="0 0 320 250" role="img" aria-label="'+dev.name+' 平面朝前，紅棒在腳 '+state.red+'，黑棒在腳 '+state.black+'">'+materialDefs()+packageDrawing(dev.name,roles,state.red,state.black)+'</svg>';
   }
   function resetExercise(){state.stage=1;state.gate=null;state.records={};state.firstRecords={};state.charged=false;state.showRoles=false;}
   function activePairs(){return state.stage===1?pairs:pairs.filter(([r,b])=>r!==state.gate&&b!==state.gate);}
@@ -62,7 +319,7 @@
     $('deviceDrawing').innerHTML=deviceSvg(dev);
     const cur=state.records[state.red+'-'+state.black];
     const analog=state.meter==='analog';
-    $('meter').innerHTML=analog?`<svg viewBox="0 0 300 185" role="img" aria-label="指針表"><rect x="10" y="10" width="280" height="165" rx="12" fill="#f5f0fc" stroke="#5a2d82"/><path d="M50 140 A100 100 0 0 1 250 140" fill="none" stroke="#5a2d82"/><text x="40" y="100">∞</text><text x="245" y="100">0 Ω</text><line x1="150" y1="140" x2="${cur?.on?218:60}" y2="${cur?.on?67:105}" stroke="#a12b35" stroke-width="3"/><circle cx="150" cy="140" r="5" fill="#5a2d82"/></svg>`:`<svg viewBox="0 0 300 185" role="img" aria-label="數位電表"><rect x="10" y="10" width="280" height="165" rx="12" fill="#f5f0fc" stroke="#5a2d82"/><rect x="25" y="30" width="250" height="80" rx="6" fill="#fff" stroke="#e0d0f0"/><text x="150" y="80" text-anchor="middle" fill="#3a1a5c" font-size="${cur?.text.length>12?13:22}">${cur?.text||'— — —'}</text><text x="150" y="145" text-anchor="middle" font-size="15">${state.mode==='diode'?'二極體檔':'電阻檔 Ω'}</text></svg>`;
+    $('meter').innerHTML=meterDrawing(analog,cur,state.mode).replaceAll('artLcd','meterLcd').replace(/<defs>[\s\S]*?<\/defs>/,defs=>defs.replaceAll('id="art','id="meter'));
     $('connection').innerHTML=`<span class="red">紅棒：腳 ${state.red}</span>　<span class="black">黑棒：腳 ${state.black}</span><br>${analog?'指針表：黑＋、紅−':'數位表：紅＋、黑−'}（本模型設定）`;
     $('chargeState').textContent=state.stage===1?'先比較三腳的接面或絕緣特徵，找出 G。':mos?(state.charged?'已充電：比較另兩腳正反向導通':'已放電：量另外兩腳的正反方向'):'用 Ω 檔確認另兩腳是否有通道電阻。';
     $('records').innerHTML=recordMatrix(state.records,state.stage===1?[[1,2],[1,3],[2,3]]:[[1,2],[1,3],[2,3]].filter(pair=>!pair.includes(state.gate)));
@@ -98,7 +355,7 @@
     if(b.dataset.action==='restart')resetExercise();
     if(b.dataset.gate){
       if(Number(b.dataset.gate)!==devices[state.device].g){$('conclusion').textContent='這個腳號與量測特徵不符，請再比較共同接面端或絕緣端。';return;}
-      state.gate=Number(b.dataset.gate);state.firstRecords={...state.records};state.records={};state.stage=2;state.charged=false;
+      state.gate=Number(b.dataset.gate);state.firstRecords={...state.records};state.records={};state.stage=2;state.charged=false;[state.red,state.black]=activePairs()[0];
     }
     if(b.dataset.action==='charge'){state.charged=true;state.records={};}
     if(b.dataset.action==='discharge'){state.charged=false;state.records={};}

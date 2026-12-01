@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="yucs 場效電晶體 JFET / MOSFET (D-MOS, E-MOS) 原理動畫與互動實驗教材">
-<title>FET_JFET_MOSFET 教學動畫｜yucs</title>
+<title>FET 原理與互動實驗室 V3｜yucs</title>
 <style>
 :root{
   --ink:#253c3c;--muted:#63736f;--paper:#f6f7f1;--white:#fff;--line:#dce3d8;
@@ -343,6 +343,38 @@ button,select,input{touch-action:manipulation}
 [data-mode="u8_pinlab"] .media-controls{display:none}
 .principle-page{font-size:16px;line-height:1.65}.principle-page h2{color:#3a1a5c;font-size:23px;margin:4px 0 16px}.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.principle-grid article{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e0d0f0;border-radius:10px;padding:16px}.principle-grid h3{color:#5a2d82;margin:0}.canvas-stage .principle-grid svg{width:100%;height:auto;aspect-ratio:2 / 1;flex:none;display:block;font-family:Microsoft JhengHei,sans-serif;font-size:16px}.principle-grid article p{position:static;margin:12px 0 0;line-height:1.7;overflow-wrap:anywhere}.principle-summary{clear:both;padding:16px;background:#f5f0fc;margin:14px 0}.practice-link{display:inline-block;background:#5a2d82;color:#fff!important;text-decoration:none;padding:9px 14px;border-radius:7px;font-size:14px;font-weight:700}.practice-link:focus-visible{outline:3px solid #26734d;outline-offset:3px}@media(max-width:700px){.principle-grid{grid-template-columns:1fr}}
 
+/* YMHS shell with a dark instrument surface for the physical diagrams. */
+.canvas-stage{background-color:#f0f2f5;background-image:none}
+.canvas-stage > svg{font-family:"Microsoft JhengHei","Segoe UI",sans-serif}
+.canvas-stage svg [marker-end],.canvas-stage svg [marker-start]{filter:none}
+.pane-selector{display:flex;justify-content:center;gap:4px;padding:5px;background:#f5f0fc;border-bottom:1px solid #e0d0f0}
+.pane-selector[hidden]{display:none}
+.pane-selector button{border-radius:5px;padding:5px 16px;font-size:12px}
+.pane-selector [aria-pressed=true]{background:#5a2d82;color:white}
+.canvas-stage svg.review-symbol{height:74px;width:100%;display:block;margin:0 auto 4px}
+.canvas-stage .principle-grid svg{background:transparent}
+.video-library{width:100%;padding:12px}
+.video-library video{display:block;width:100%;max-height:355px;border-radius:9px;background:#142231}
+.video-library h3{margin:18px 0 8px;color:#3a1a5c}
+.guide-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.guide-gallery article{background:#fff;border:1px solid #dcd5e4;border-radius:9px;overflow:hidden}
+.guide-gallery a{display:block;text-decoration:none}
+.guide-cover img{display:block;width:100%;aspect-ratio:1.8;object-fit:contain;background:#182839}
+.guide-cover strong,.legacy-diagram{display:block;padding:8px 10px 2px;color:#3a1a5c;font-size:13px}
+.legacy-diagram{font-size:12px;padding:3px 10px 10px;color:#645174;text-decoration:underline!important}
+.esd-pulse{fill:none;stroke:#d28c26;stroke-width:4;stroke-linecap:round;stroke-dasharray:.18 1;animation:discharge-path .65s ease-out both}
+.esd-pulse.protected{stroke:#128574}
+@keyframes discharge-path{from{stroke-dashoffset:.18}to{stroke-dashoffset:-1}}
+.guide-gallery a:hover strong{text-decoration:underline}
+.device-panel #deviceDrawing,.meter-panel #meter{background:linear-gradient(135deg,#f1f4f6,#e8eef1);border:1px solid #dbe1e6;border-radius:9px;margin:10px 0}
+#deviceDrawing svg,#meter svg{display:block;width:100%;height:clamp(175px,23vh,265px);margin:0 auto}
+footer span{display:inline-block;margin:2px 6px}
+@media(max-width:640px){
+ .guide-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .canvas-stage svg.review-symbol{height:45px}
+ .media-viewport{height:clamp(550px,150vw,700px);min-height:550px}
+}
+
 </style>
 </head>
 <body class="teaching menu-hidden">
@@ -350,8 +382,8 @@ button,select,input{touch-action:manipulation}
   <div class="brand">
     <span class="brand-symbol" aria-hidden="true">▧</span>
     <div>
-      <span class="overline">YUCS · ELECTRONICS LAB</span>
-      <h1 id="bookHeading">FET_JFET_MOSFET 教學動畫</h1>
+      <span class="overline">YUCS · ELECTRONICS LAB / V3</span>
+      <h1 id="bookHeading">FET 原理與互動實驗室</h1>
     </div>
   </div>
 <nav class="top-navigation" aria-label="單元翻頁"><button id="prevBtn" aria-label="上一頁">← 上一頁</button><span id="navCount" aria-live="polite">1 / 10</span><button id="nextBtn" aria-label="下一頁">下一頁 →</button></nav>
@@ -423,9 +455,9 @@ button,select,input{touch-action:manipulation}
 
 
 
-<footer class="site-footer"><span>© __PAGES_BUILD_YEAR__ yucs. 版權所有。</span><span id="exportStamp">程式部署時間：<time datetime="__PAGES_BUILD_DATETIME__">__PAGES_BUILD_TIME__</time></span><span class="keyboard-hint">← → 翻頁 · Space 播放／暫停 · Ctrl＋滾輪縮放</span></footer>
+<footer class="site-footer"><span>© __PAGES_BUILD_YEAR__ yucs. 版權所有。</span><span>程式部署時間：<time datetime="__PAGES_BUILD_DATETIME__">__PAGES_BUILD_TIME__</time></span><span>教學模擬，實測請依元件與電表規格。</span></footer>
 
-<script id="pagesData" type="application/json">[{"id":"p01","chapter":"單元 1 · 控制方式與符號","title":"認識 FET：電場控制通道","mode":"u1_intro","mediaLabel":"BJT vs FET 動態對照 ＆ 六大電路符號 X 光透視鏡","notesHtml":"\u003cp class=\"lesson-lead\">FET 用閘源電壓改變通道的導電能力。先分辨結構，再判斷載子與電流方向。\u003c/p>\u003ch3>先操作，再比較\u003c/h3>\u003col>\u003cli>比較 BJT 的基極驅動與 FET 的閘極電場。\u003c/li>\u003cli>逐一切換 JFET、D-MOSFET、E-MOSFET，再切換 N／P 通道。\u003c/li>\u003cli>開啟結構透視與簡化符號，確認箭頭畫在哪一個端點。\u003c/li>\u003c/ol>\u003ch3>三個辨識線索\u003c/h3>\u003cul>\u003cli>\u003cb>閘極結構：\u003c/b>JFET 是接面閘極；MOSFET 的閘極與半導體之間有絕緣層。\u003c/li>\u003cli>\u003cb>通道線：\u003c/b>本教材以實線表示預建通道，以分段線表示增強型通道。\u003c/li>\u003cli>\u003cb>箭頭位置：\u003c/b>先確認符號版本，再使用 N／P 通道口訣；不可只記朝內或朝外。\u003c/li>\u003c/ul>\u003ch3>載子與傳統電流\u003c/h3>\u003cp>N 通道以電子導電；正常偏壓下電子由 S → D，傳統電流由 D → S。P 通道以電洞導電，正常偏壓與電流方向隨之反轉。\u003c/p>\u003cp>低頻分析常以 I\u003csub>C\u003c/sub> ≈ βI\u003csub>B\u003c/sub> 描述 BJT；FET 則以 V\u003csub>GS\u003c/sub> 與 I\u003csub>D\u003c/sub> 的關係描述控制效果。\u003c/p>\u003ch3>適用範圍\u003c/h3>\u003cp>「閘極幾乎不取電流」是穩態近似。MOSFET 切換時仍須替閘極電容充放電，也存在漏電流；不代表驅動完全不耗能。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>如果閘極隔開、通道為分段線，屬於哪一類？答案：增強型 MOSFET；N／P 還要看箭頭。\u003c/div>","observation":"切換六種符號，找出閘極間隙、通道線與箭頭的差別。"},{"id":"p02","chapter":"單元 2 · 接面與空乏區","title":"JFET：逆偏使通道變窄","mode":"u2_jfet","mediaLabel":"JFET 內部空乏區即時擠壓動畫（支援 N/P 通道與電子流／傳統電流切換）","notesHtml":"\u003cp class=\"lesson-lead\">JFET 在零閘源偏壓時已有通道。閘極接面的逆向偏壓增加，會擴大空乏區，降低導電能力。\u003c/p>\u003ch3>三步觀察\u003c/h3>\u003col>\u003cli>選 N 通道，從 V\u003csub>GS\u003c/sub> = 0 V 開始。\u003c/li>\u003cli>逐步降低 V\u003csub>GS\u003c/sub>，比較空乏區寬度、載子動畫與電流讀值。\u003c/li>\u003cli>切成 P 通道，確認偏壓符號與載子種類的改變。\u003c/li>\u003c/ol>\u003ch3>用公式連接圖像\u003c/h3>\u003cp>在飽和區、忽略通道長度調變時：\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> = I\u003csub>DSS\u003c/sub>(1 − V\u003csub>GS\u003c/sub> / V\u003csub>P\u003c/sub>)²\u003c/p>\u003cp>N 通道取 V\u003csub>P\u003c/sub> = V\u003csub>GS(off)\u003c/sub> &lt; 0；正常控制範圍為 V\u003csub>P\u003c/sub> ≤ V\u003csub>GS\u003c/sub> ≤ 0。超出範圍時不可直接延用平方公式。\u003c/p>\u003ch3>零偏壓不等於任何時候都流 IDSS\u003c/h3>\u003cp>I\u003csub>DSS\u003c/sub> 指 V\u003csub>GS\u003c/sub> = 0 且 V\u003csub>DS\u003c/sub> 足以進入飽和區時的電流。若 V\u003csub>DS\u003c/sub> = 0，沒有汲源驅動電壓，I\u003csub>D\u003c/sub> 仍為零。\u003c/p>\u003ch3>接面限制\u003c/h3>\u003cp>JFET 正常操作讓閘極 PN 接面逆偏。順偏會產生閘極電流；示意警示的電壓不是所有元件通用的安全界限。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>VGS = VP / 2 時，在上述模型下 ID = IDSS / 4；不是 IDSS / 2。\u003c/div>","observation":"把 N 通道的 VGS 從 0 V 調向負值，觀察通道與 ID。"},{"id":"p03","chapter":"單元 3 · 通道電位與飽和區","title":"夾止與截止：兩種不同狀態","mode":"u3_pinchoff","mediaLabel":"雙滑桿連動：通道電位探針、楔形空乏區與「夾止強電場瀑布」加速動畫","notesHtml":"\u003cp class=\"lesson-lead\">汲極端的局部夾止不等於整個元件截止。先固定一個變數，才能看懂兩種狀態的差別。\u003c/p>\u003ch3>依序調整兩個電壓\u003c/h3>\u003col>\u003cli>固定 V\u003csub>GS\u003c/sub>，從低 V\u003csub>DS\u003c/sub> 觀察源極、中段與汲極附近電位。\u003c/li>\u003cli>提高 V\u003csub>DS\u003c/sub>，比較汲極端空乏區與輸出曲線。\u003c/li>\u003cli>再降低 V\u003csub>GS\u003c/sub> 至截止，對照電流是否消失。\u003c/li>\u003c/ol>\u003ch3>為什麼汲極端先變窄？\u003c/h3>\u003cp>通道電位從源極向汲極改變。在 N 通道中，靠近汲極的閘極接面承受較大的逆偏，因此空乏區較寬。\u003c/p>\u003cp class='formula'>V\u003csub>DS(sat)\u003c/sub> ≈ V\u003csub>GS\u003c/sub> − V\u003csub>P\u003c/sub>\u003c/p>\u003cp>此邊界用於尚未截止的 N 通道 JFET 理想模型。\u003c/p>\u003ch3>用瀑布理解，但別把比喻當實物\u003c/h3>\u003cp>局部夾止附近的高電場可將載子掃向汲極。通道前段仍供應載子，因此電流不會因汲極端夾止而突然歸零；理想飽和電流主要由 V\u003csub>GS\u003c/sub> 決定。\u003c/p>\u003ch3>與 BJT 名稱對照\u003c/h3>\u003cp>FET 用於低壓降導通開關時通常在歐姆區；作放大器時常偏壓於飽和區。BJT 的低壓降導通則稱飽和，名稱不能直接套用。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>VDS 增加造成局部夾止，不表示 ID 一定等於 IDSS；還要看 VGS。\u003c/div>","observation":"固定 VGS，再增加 VDS，觀察汲極附近先發生什麼變化。"},{"id":"p04","chapter":"單元 4 · 預建通道的雙向控制","title":"D-MOSFET：空乏與增強","mode":"u4_dmos","mediaLabel":"D-MOSFET 橫截面載子模擬（SiO₂ 玻璃絕緣 · 負偏壓空乏 ← 0V → 正偏壓增強）","notesHtml":"\u003cp class=\"lesson-lead\">空乏型 MOSFET 已有通道，又有絕緣閘極，因此能在適當偏壓下減少或增加通道載子。\u003c/p>\u003ch3>以 N 通道為例\u003c/h3>\u003col>\u003cli>V\u003csub>GS\u003c/sub> = 0：預建通道可導電。\u003c/li>\u003cli>V\u003csub>GS\u003c/sub> &lt; 0：空乏作用減少通道電子，電流降低。\u003c/li>\u003cli>V\u003csub>GS\u003c/sub> &gt; 0：增強作用增加通道電子，電流可高於零偏壓值。\u003c/li>\u003c/ol>\u003ch3>與 JFET 相同與不同之處\u003c/h3>\u003cp>兩者都屬於零閘源偏壓可導電的元件，教材也用相同形式的轉移模型。差別在於 MOSFET 的閘極被氧化層隔開，正閘壓不會像 JFET 那樣直接讓閘極 PN 接面順偏。\u003c/p>\u003ch3>計算練習\u003c/h3>\u003cp>在飽和區取 I\u003csub>DSS\u003c/sub> = 8 mA、V\u003csub>P\u003c/sub> = −4 V，若 V\u003csub>GS\u003c/sub> = +1 V：\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> = 8 × [1 − 1/(−4)]² = 12.5 mA\u003c/p>\u003cp>這是指定參數的教學近似，不是特定型號的保證電流。\u003c/p>\u003ch3>絕緣層仍有額定限制\u003c/h3>\u003cp>可施加正負閘壓，不代表電壓無上限。實作仍須遵守 V\u003csub>GS\u003c/sub>、電流、功耗及靜電防護規格。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>D-MOSFET 的「D」在本教材指 depletion（空乏型），不要與製程名稱 DMOS 混淆。\u003c/div>","observation":"讓 VGS 依序經過負值、0 V、正值，比較通道載子濃度。"},{"id":"p05","chapter":"單元 5 · 臨界電壓與 LED 開關","title":"E-MOSFET：形成反轉通道","mode":"u5_emos","mediaLabel":"E-MOSFET 感應 N 型反轉層造橋動畫 ＆ 外部 5V LED 開關電路連動","notesHtml":"\u003cp class=\"lesson-lead\">增強型 MOSFET 沒有預建的導電通道。閘極電場改變表面載子分布，形成連接源極與汲極的反轉層。\u003c/p>\u003ch3>反轉層如何形成\u003c/h3>\u003col>\u003cli>N 通道元件的正閘壓先排斥表面電洞。\u003c/li>\u003cli>表面逐漸空乏，再累積電子形成反轉層。\u003c/li>\u003cli>有適當 V\u003csub>DS\u003c/sub> 時，源極供應的電子經通道移向汲極。\u003c/li>\u003c/ol>\u003ch3>先判斷工作區\u003c/h3>\u003cp>令過驅電壓 V\u003csub>OV\u003c/sub> = V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>。理想 N 通道模型：\u003c/p>\u003cul>\u003cli>V\u003csub>GS\u003c/sub> ≤ V\u003csub>T\u003c/sub>：視為截止。\u003c/li>\u003cli>0 ≤ V\u003csub>DS\u003c/sub> &lt; V\u003csub>OV\u003c/sub>：歐姆區。\u003c/li>\u003cli>V\u003csub>DS\u003c/sub> ≥ V\u003csub>OV\u003c/sub>：飽和區。\u003c/li>\u003c/ul>\u003ch3>超過 VT 不等於已充分導通\u003c/h3>\u003cp>V\u003csub>GS(th)\u003c/sub> 只表示資料表指定小電流下的臨界條件。選擇開關驅動電壓時，要看 R\u003csub>DS(on)\u003c/sub> 在什麼 V\u003csub>GS\u003c/sub> 下有規格。\u003c/p>\u003cp>本教材 LED 與電流是簡化示意；實際接線需限流電阻，閘極也不能長期浮接。\u003c/p>\u003ch3>BS170 的型號與封裝\u003c/h3>\u003cp>本版實習模型採 onsemi BS170 TO-92 的 D–G–S 腳序。實際拿到的元件仍須確認製造商、封裝視角與資料表，不能套用所有 TO-92 元件。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>開關要低壓降導通，應給足閘極驅動並讓工作點落在低 VDS 的歐姆區。\u003c/div>","observation":"把 VGS 調過 VT，觀察反轉層、電流與 LED 的連動。"},{"id":"p06","chapter":"單元 6 · 轉移、輸出與互導","title":"雙曲線：從偏壓找到工作點","mode":"u6_curves","mediaLabel":"轉移曲線 ID-VGS ⟷ 輸出特性曲線 ID-VDS 同步雷射對齊實驗室（含三大家族同框 PK）","notesHtml":"\u003cp class=\"lesson-lead\">轉移曲線回答閘壓如何控制電流；輸出曲線回答汲源電壓如何影響電流。兩張圖描述同一個工作點。\u003c/p>\u003ch3>操作順序\u003c/h3>\u003col>\u003cli>選擇元件家族，調整 V\u003csub>GS\u003c/sub>，追蹤兩圖上的 I\u003csub>D\u003c/sub>。\u003c/li>\u003cli>固定 V\u003csub>GS\u003c/sub>，調整 V\u003csub>DS\u003c/sub>，觀察歐姆區與飽和區。\u003c/li>\u003cli>開啟電氣數值，閱讀 g\u003csub>m\u003c/sub>；切換三家族比較模式。\u003c/li>\u003c/ol>\u003ch3>E-MOSFET 的分段模型\u003c/h3>\u003cp>本教材採 I\u003csub>D,sat\u003c/sub> = K(V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>)² 的 K 定義；忽略 λ：\u003c/p>\u003cp class='formula'>歐姆區：I\u003csub>D\u003c/sub> = K[2(V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>)V\u003csub>DS\u003c/sub> − V\u003csub>DS\u003c/sub>²]\u003c/p>\u003cp class='formula'>飽和區：g\u003csub>m\u003c/sub> = 2K(V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>)\u003c/p>\u003cp>其他教材可能把 1/2 包在不同參數中，使用前要先對照定義。\u003c/p>\u003ch3>工作區優先的例題\u003c/h3>\u003cp>V\u003csub>T\u003c/sub> = 2 V、K = 1 mA/V²、V\u003csub>GS\u003c/sub> = 5 V、V\u003csub>DS\u003c/sub> = 2 V。邊界為 3 V，故工作於歐姆區：\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> = 1 × [2 × 3 × 2 − 2²] = 8 mA\u003c/p>\u003ch3>互導的意義\u003c/h3>\u003cp>g\u003csub>m\u003c/sub> 是固定 V\u003csub>DS\u003c/sub> 下，I\u003csub>D\u003c/sub> 對 V\u003csub>GS\u003c/sub> 的局部斜率，單位為 A/V（S）。它隨工作點改變，不是整張曲線共用一個固定增益。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>先判斷截止／歐姆／飽和，再選公式；不能看到 MOSFET 就直接套平方律。\u003c/div>","observation":"先固定 VDS 調 VGS，再固定 VGS 調 VDS，比較兩張曲線。"},{"id":"p07","chapter":"單元 7 · 通道調變、體二極體與 ESD","title":"進階效應與接線故障","mode":"u7_adv","mediaLabel":"三大進階與實習破壞實驗室（切換下方 3 組實驗標籤親手操作！）","notesHtml":"\u003cp class=\"lesson-lead\">真實元件與理想模型有差距。觀察現象時，要分清楚是工作特性、接線方向，還是元件受損。\u003c/p>\u003ch3>實驗一：通道長度調變\u003c/h3>\u003cp>調大 λ，觀察飽和區輸出曲線由接近水平變成略為上升。汲極端夾止區延伸，使有效通道長度縮短。\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> ≈ I\u003csub>D0\u003c/sub>(1 + λV\u003csub>DS\u003c/sub>)\u003c/p>\u003cp>這是局部近似；線性外推的交點不代表可以實際操作到該電壓。\u003c/p>\u003ch3>實驗二：體二極體\u003c/h3>\u003cp>常見三端離散 N-MOSFET 的 body 與 S 相連，形成由 S 指向 D 的寄生體二極體。低側開關把 D、S 接反時，負載可能經體二極體導通，閘極無法關掉這條路徑。\u003c/p>\u003ch3>實驗三：靜電損傷\u003c/h3>\u003cp>觸發模擬故障，觀察閘極絕緣失效後的結果，再按復原。這是電路故障示意，不是實際擊穿電壓或損傷機率的量測模型。\u003c/p>\u003ch3>實作前的判讀\u003c/h3>\u003cp>先斷電核對 D／G／S、共地與負載限流，再量測。不要用手指帶電觸碰閘極來重現 ESD；感性負載還需要適當的續流與突波處理。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>VGS = 0 而負載仍導通，不能直接判定閘極失效；先檢查 D／S 方向與其他電流路徑。\u003c/div>","observation":"依序切換三個實驗，分辨正常非理想效應、接反與損壞。"},{"id":"p08","chapter":"單元 8 · 量測原理","title":"接腳量測原理：接面與導通路徑","mode":"u8_pinlab","mediaLabel":"原理圖解：閘極接面、絕緣層與體二極體","notesHtml":"\u003cp class=\"lesson-lead\">先用結構預測電表讀值，再以量測紀錄檢查推論。實際操作已移到獨立 HTML。\u003c/p>\u003ch3>JFET\u003c/h3>\u003cp>找共同的接面端作為 G 候選腳，再以電阻檔確認另兩腳的通道。D、S 的區分仍需資料表或進一步測試。\u003c/p>\u003ch3>MOSFET\u003c/h3>\u003cp>G 與通道絕緣。常見三端離散元件的 body 接 S：N 通道體二極體由 S 指向 D，P 通道由 D 指向 S。\u003c/p>\u003ch3>充放電\u003c/h3>\u003cp>BS170 用正 VGS、BS250 用負 VGS 形成導通狀態；G-S 短路放電後，再看未充電的體二極體。\u003c/p>\u003ch3>操作順序\u003c/h3>\u003col>\u003cli>在實作頁選擇元件。\u003c/li>\u003cli>選擇電表與檔位。\u003c/li>\u003cli>量六組正反方向，必要時充放電後重測。\u003c/li>\u003c/ol>\u003cdiv class=\"checkpoint\">讀值為教學模型；真實元件腳序、電表極性與測試條件以資料表為準。\u003c/div>","observation":"比較 JFET 與 MOSFET 的導通路徑，再開啟獨立工作台練習。"},{"id":"p09","chapter":"單元 9 · 比較表與測驗","title":"整理、提問與十題自我檢核","mode":"u8_quiz","mediaLabel":"互動學習檢核中心（比較總表 ／ 學生視角 Q&A 翻卡 ／ 10 題統測＆實習即時批改測驗）","notesHtml":"\u003cp class=\"lesson-lead\">把結構、偏壓、工作區和量測現象串在一起。答對選項之後，還要能指出公式或判斷成立的條件。\u003c/p>\u003ch3>第一輪：比較三個家族\u003c/h3>\u003cp>用比較表確認三件事：是否有預建通道、閘極如何隔離、正常偏壓範圍為何。切換 N／P 通道時，同時檢查電壓符號與電流方向。\u003c/p>\u003ch3>第二輪：解開七個疑問\u003c/h3>\u003cp>問題卡涵蓋夾止與截止、反轉層、符號箭頭、開關工作區、雙模式控制、閘極浮接與電表量測。先口頭回答，再展開卡片核對。\u003c/p>\u003ch3>第三輪：完成十題\u003c/h3>\u003cp>測驗即時顯示答對數與解析。綠框表示正確選項，紅框表示選錯的選項，並保留文字回饋；可重新選答，適合課堂討論。\u003c/p>\u003ch3>算式檢查順序\u003c/h3>\u003col>\u003cli>辨認 N／P 通道及元件家族。\u003c/li>\u003cli>確認偏壓符號與工作區。\u003c/li>\u003cli>選公式並檢查 K 的定義。\u003c/li>\u003cli>檢查單位，以及結果是否符合曲線趨勢。\u003c/li>\u003c/ol>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>若算出的 ID 與動畫趨勢相反，先查偏壓符號與工作區，不要只重按計算機。\u003c/div>","observation":"先作答，再展開解析；用一句話說明自己判斷的依據。"},{"id":"p10","chapter":"單元 10 · 舊版素材參考","title":"影片回顧與原理圖卡","mode":"u9_video","mediaLabel":"Full HD 繁體中文旁白動畫影片播放器（支援 7 大章節一鍵跳轉）","notesHtml":"\u003cp class=\"lesson-lead\">此處保留原專案的影片與六張圖卡，方便離線授課。它們沒有重新配音或重繪，內容以 V2 文字的更正說明為準。\u003c/p>\u003ch3>影片使用方式\u003c/h3>\u003cp>用下方章節按鈕跳轉，或直接拖曳播放器時間軸。離開本單元會暫停影片，避免在背景繼續播放。\u003c/p>\u003ch3>六張圖卡的用途\u003c/h3>\u003cp>依序涵蓋家族與符號、JFET 夾止、兩種 MOSFET、雙曲線、進階效應與腳位量測。點圖可在新分頁開啟原圖。\u003c/p>\u003ch3>舊素材的閱讀限制\u003c/h3>\u003cp>圖卡、PDF 與影片保留原版；其中的通用化腳序、固定量測值及假貨判定，不視為已完成原廠核對或實測驗證。尤其 BS170 腳位請看本版單元 8。\u003c/p>\u003ch3>下載與離線攜帶\u003c/h3>\u003cp>\u003ca href='./FET_JFET_MOSFET_原理圖文講義.pdf' target='_blank' rel='noopener'>開啟原版 PDF 講義（未重製）\u003c/a>\u003c/p>\u003cp>搬移時複製整個 V2 資料夾，保留 index.html、影片、diagrams 與 PDF 的相對位置。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>能看懂影片之後，再回到互動單元調整參數，確認自己能預測變化。\u003c/div>","observation":"選一個章節觀看，再回到對應單元操作並說明因果關係。"}]</script>
+<script id="pagesData" type="application/json">[{"id":"p01","chapter":"單元 1 · 控制方式與符號","title":"認識 FET：電場控制通道","mode":"u1_intro","mediaLabel":"BJT vs FET 動態對照 ＆ 六大電路符號 X 光透視鏡","notesHtml":"\u003cp class=\"lesson-lead\">FET 用閘源電壓改變通道的導電能力。先分辨結構，再判斷載子與電流方向。\u003c/p>\u003ch3>先操作，再比較\u003c/h3>\u003col>\u003cli>比較 BJT 的基極驅動與 FET 的閘極電場。\u003c/li>\u003cli>逐一切換 JFET、D-MOSFET、E-MOSFET，再切換 N／P 通道。\u003c/li>\u003cli>開啟結構透視與簡化符號，確認箭頭畫在哪一個端點。\u003c/li>\u003c/ol>\u003ch3>三個辨識線索\u003c/h3>\u003cul>\u003cli>\u003cb>閘極結構：\u003c/b>JFET 是接面閘極；MOSFET 的閘極與半導體之間有絕緣層。\u003c/li>\u003cli>\u003cb>通道線：\u003c/b>本教材以實線表示預建通道，以分段線表示增強型通道。\u003c/li>\u003cli>\u003cb>箭頭位置：\u003c/b>先確認符號版本，再使用 N／P 通道口訣；不可只記朝內或朝外。\u003c/li>\u003c/ul>\u003ch3>載子與傳統電流\u003c/h3>\u003cp>N 通道以電子導電；正常偏壓下電子由 S → D，傳統電流由 D → S。P 通道以電洞導電，正常偏壓與電流方向隨之反轉。\u003c/p>\u003cp>低頻分析常以 I\u003csub>C\u003c/sub> ≈ βI\u003csub>B\u003c/sub> 描述 BJT；FET 則以 V\u003csub>GS\u003c/sub> 與 I\u003csub>D\u003c/sub> 的關係描述控制效果。\u003c/p>\u003ch3>適用範圍\u003c/h3>\u003cp>「閘極幾乎不取電流」是穩態近似。MOSFET 切換時仍須替閘極電容充放電，也存在漏電流；不代表驅動完全不耗能。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>如果閘極隔開、通道為分段線，屬於哪一類？答案：增強型 MOSFET；N／P 還要看箭頭。\u003c/div>","observation":"切換六種符號，找出閘極間隙、通道線與箭頭的差別。"},{"id":"p02","chapter":"單元 2 · 接面與空乏區","title":"JFET：逆偏使通道變窄","mode":"u2_jfet","mediaLabel":"JFET 內部空乏區即時擠壓動畫（支援 N/P 通道與電子流／傳統電流切換）","notesHtml":"\u003cp class=\"lesson-lead\">JFET 在零閘源偏壓時已有通道。閘極接面的逆向偏壓增加，會擴大空乏區，降低導電能力。\u003c/p>\u003ch3>三步觀察\u003c/h3>\u003col>\u003cli>選 N 通道，從 V\u003csub>GS\u003c/sub> = 0 V 開始。\u003c/li>\u003cli>逐步降低 V\u003csub>GS\u003c/sub>，比較空乏區寬度、載子動畫與電流讀值。\u003c/li>\u003cli>切成 P 通道，確認偏壓符號與載子種類的改變。\u003c/li>\u003c/ol>\u003ch3>用公式連接圖像\u003c/h3>\u003cp>在飽和區、忽略通道長度調變時：\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> = I\u003csub>DSS\u003c/sub>(1 − V\u003csub>GS\u003c/sub> / V\u003csub>P\u003c/sub>)²\u003c/p>\u003cp>N 通道取 V\u003csub>P\u003c/sub> = V\u003csub>GS(off)\u003c/sub> &lt; 0；正常控制範圍為 V\u003csub>P\u003c/sub> ≤ V\u003csub>GS\u003c/sub> ≤ 0。超出範圍時不可直接延用平方公式。\u003c/p>\u003ch3>零偏壓不等於任何時候都流 IDSS\u003c/h3>\u003cp>I\u003csub>DSS\u003c/sub> 指 V\u003csub>GS\u003c/sub> = 0 且 V\u003csub>DS\u003c/sub> 足以進入飽和區時的電流。若 V\u003csub>DS\u003c/sub> = 0，沒有汲源驅動電壓，I\u003csub>D\u003c/sub> 仍為零。\u003c/p>\u003ch3>接面限制\u003c/h3>\u003cp>JFET 正常操作讓閘極 PN 接面逆偏。順偏會產生閘極電流；示意警示的電壓不是所有元件通用的安全界限。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>VGS = VP / 2 時，在上述模型下 ID = IDSS / 4；不是 IDSS / 2。\u003c/div>","observation":"把 N 通道的 VGS 從 0 V 調向負值，觀察通道與 ID。"},{"id":"p03","chapter":"單元 3 · 通道電位與飽和區","title":"夾止與截止：兩種不同狀態","mode":"u3_pinchoff","mediaLabel":"雙滑桿連動：通道電位探針、楔形空乏區與「夾止強電場瀑布」加速動畫","notesHtml":"\u003cp class=\"lesson-lead\">汲極端的局部夾止不等於整個元件截止。先固定一個變數，才能看懂兩種狀態的差別。\u003c/p>\u003ch3>依序調整兩個電壓\u003c/h3>\u003col>\u003cli>固定 V\u003csub>GS\u003c/sub>，從低 V\u003csub>DS\u003c/sub> 觀察源極、中段與汲極附近電位。\u003c/li>\u003cli>提高 V\u003csub>DS\u003c/sub>，比較汲極端空乏區與輸出曲線。\u003c/li>\u003cli>再降低 V\u003csub>GS\u003c/sub> 至截止，對照電流是否消失。\u003c/li>\u003c/ol>\u003ch3>為什麼汲極端先變窄？\u003c/h3>\u003cp>通道電位從源極向汲極改變。在 N 通道中，靠近汲極的閘極接面承受較大的逆偏，因此空乏區較寬。\u003c/p>\u003cp class='formula'>V\u003csub>DS(sat)\u003c/sub> ≈ V\u003csub>GS\u003c/sub> − V\u003csub>P\u003c/sub>\u003c/p>\u003cp>此邊界用於尚未截止的 N 通道 JFET 理想模型。\u003c/p>\u003ch3>用瀑布理解，但別把比喻當實物\u003c/h3>\u003cp>局部夾止附近的高電場可將載子掃向汲極。通道前段仍供應載子，因此電流不會因汲極端夾止而突然歸零；理想飽和電流主要由 V\u003csub>GS\u003c/sub> 決定。\u003c/p>\u003ch3>與 BJT 名稱對照\u003c/h3>\u003cp>FET 用於低壓降導通開關時通常在歐姆區；作放大器時常偏壓於飽和區。BJT 的低壓降導通則稱飽和，名稱不能直接套用。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>VDS 增加造成局部夾止，不表示 ID 一定等於 IDSS；還要看 VGS。\u003c/div>","observation":"固定 VGS，再增加 VDS，觀察汲極附近先發生什麼變化。"},{"id":"p04","chapter":"單元 4 · 預建通道的雙向控制","title":"D-MOSFET：空乏與增強","mode":"u4_dmos","mediaLabel":"D-MOSFET 橫截面載子模擬（SiO₂ 玻璃絕緣 · 負偏壓空乏 ← 0V → 正偏壓增強）","notesHtml":"\u003cp class=\"lesson-lead\">空乏型 MOSFET 已有通道，又有絕緣閘極，因此能在適當偏壓下減少或增加通道載子。\u003c/p>\u003ch3>以 N 通道為例\u003c/h3>\u003col>\u003cli>V\u003csub>GS\u003c/sub> = 0：預建通道可導電。\u003c/li>\u003cli>V\u003csub>GS\u003c/sub> &lt; 0：空乏作用減少通道電子，電流降低。\u003c/li>\u003cli>V\u003csub>GS\u003c/sub> &gt; 0：增強作用增加通道電子，電流可高於零偏壓值。\u003c/li>\u003c/ol>\u003ch3>與 JFET 相同與不同之處\u003c/h3>\u003cp>兩者都屬於零閘源偏壓可導電的元件，教材也用相同形式的轉移模型。差別在於 MOSFET 的閘極被氧化層隔開，正閘壓不會像 JFET 那樣直接讓閘極 PN 接面順偏。\u003c/p>\u003ch3>計算練習\u003c/h3>\u003cp>在飽和區取 I\u003csub>DSS\u003c/sub> = 8 mA、V\u003csub>P\u003c/sub> = −4 V，若 V\u003csub>GS\u003c/sub> = +1 V：\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> = 8 × [1 − 1/(−4)]² = 12.5 mA\u003c/p>\u003cp>這是指定參數的教學近似，不是特定型號的保證電流。\u003c/p>\u003ch3>絕緣層仍有額定限制\u003c/h3>\u003cp>可施加正負閘壓，不代表電壓無上限。實作仍須遵守 V\u003csub>GS\u003c/sub>、電流、功耗及靜電防護規格。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>D-MOSFET 的「D」在本教材指 depletion（空乏型），不要與製程名稱 DMOS 混淆。\u003c/div>","observation":"讓 VGS 依序經過負值、0 V、正值，比較通道載子濃度。"},{"id":"p05","chapter":"單元 5 · 臨界電壓與 LED 開關","title":"E-MOSFET：形成反轉通道","mode":"u5_emos","mediaLabel":"E-MOSFET 感應 N 型反轉層造橋動畫 ＆ 外部 5V LED 開關電路連動","notesHtml":"\u003cp class=\"lesson-lead\">增強型 MOSFET 沒有預建的導電通道。閘極電場改變表面載子分布，形成連接源極與汲極的反轉層。\u003c/p>\u003ch3>反轉層如何形成\u003c/h3>\u003col>\u003cli>N 通道元件的正閘壓先排斥表面電洞。\u003c/li>\u003cli>表面逐漸空乏，再累積電子形成反轉層。\u003c/li>\u003cli>有適當 V\u003csub>DS\u003c/sub> 時，源極供應的電子經通道移向汲極。\u003c/li>\u003c/ol>\u003ch3>先判斷工作區\u003c/h3>\u003cp>令過驅電壓 V\u003csub>OV\u003c/sub> = V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>。理想 N 通道模型：\u003c/p>\u003cul>\u003cli>V\u003csub>GS\u003c/sub> ≤ V\u003csub>T\u003c/sub>：視為截止。\u003c/li>\u003cli>0 ≤ V\u003csub>DS\u003c/sub> &lt; V\u003csub>OV\u003c/sub>：歐姆區。\u003c/li>\u003cli>V\u003csub>DS\u003c/sub> ≥ V\u003csub>OV\u003c/sub>：飽和區。\u003c/li>\u003c/ul>\u003ch3>超過 VT 不等於已充分導通\u003c/h3>\u003cp>V\u003csub>GS(th)\u003c/sub> 只表示資料表指定小電流下的臨界條件。選擇開關驅動電壓時，要看 R\u003csub>DS(on)\u003c/sub> 在什麼 V\u003csub>GS\u003c/sub> 下有規格。\u003c/p>\u003cp>本教材 LED 與電流是簡化示意；實際接線需限流電阻，閘極也不能長期浮接。\u003c/p>\u003ch3>BS170 的型號與封裝\u003c/h3>\u003cp>本版實習模型採 onsemi BS170 TO-92 的 D–G–S 腳序。實際拿到的元件仍須確認製造商、封裝視角與資料表，不能套用所有 TO-92 元件。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>開關要低壓降導通，應給足閘極驅動並讓工作點落在低 VDS 的歐姆區。\u003c/div>","observation":"把 VGS 調過 VT，觀察反轉層、電流與 LED 的連動。"},{"id":"p06","chapter":"單元 6 · 轉移、輸出與互導","title":"雙曲線：從偏壓找到工作點","mode":"u6_curves","mediaLabel":"轉移曲線 ID-VGS ⟷ 輸出特性曲線 ID-VDS 同步雷射對齊實驗室（含三大家族同框 PK）","notesHtml":"\u003cp class=\"lesson-lead\">轉移曲線回答閘壓如何控制電流；輸出曲線回答汲源電壓如何影響電流。兩張圖描述同一個工作點。\u003c/p>\u003ch3>操作順序\u003c/h3>\u003col>\u003cli>選擇元件家族，調整 V\u003csub>GS\u003c/sub>，追蹤兩圖上的 I\u003csub>D\u003c/sub>。\u003c/li>\u003cli>固定 V\u003csub>GS\u003c/sub>，調整 V\u003csub>DS\u003c/sub>，觀察歐姆區與飽和區。\u003c/li>\u003cli>開啟電氣數值，閱讀 g\u003csub>m\u003c/sub>；切換三家族比較模式。\u003c/li>\u003c/ol>\u003ch3>E-MOSFET 的分段模型\u003c/h3>\u003cp>本教材採 I\u003csub>D,sat\u003c/sub> = K(V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>)² 的 K 定義；忽略 λ：\u003c/p>\u003cp class='formula'>歐姆區：I\u003csub>D\u003c/sub> = K[2(V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>)V\u003csub>DS\u003c/sub> − V\u003csub>DS\u003c/sub>²]\u003c/p>\u003cp class='formula'>飽和區：g\u003csub>m\u003c/sub> = 2K(V\u003csub>GS\u003c/sub> − V\u003csub>T\u003c/sub>)\u003c/p>\u003cp>其他教材可能把 1/2 包在不同參數中，使用前要先對照定義。\u003c/p>\u003ch3>工作區優先的例題\u003c/h3>\u003cp>V\u003csub>T\u003c/sub> = 2 V、K = 1 mA/V²、V\u003csub>GS\u003c/sub> = 5 V、V\u003csub>DS\u003c/sub> = 2 V。邊界為 3 V，故工作於歐姆區：\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> = 1 × [2 × 3 × 2 − 2²] = 8 mA\u003c/p>\u003ch3>互導的意義\u003c/h3>\u003cp>g\u003csub>m\u003c/sub> 是固定 V\u003csub>DS\u003c/sub> 下，I\u003csub>D\u003c/sub> 對 V\u003csub>GS\u003c/sub> 的局部斜率，單位為 A/V（S）。它隨工作點改變，不是整張曲線共用一個固定增益。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>先判斷截止／歐姆／飽和，再選公式；不能看到 MOSFET 就直接套平方律。\u003c/div>","observation":"先固定 VDS 調 VGS，再固定 VGS 調 VDS，比較兩張曲線。"},{"id":"p07","chapter":"單元 7 · 通道調變、體二極體與 ESD","title":"進階效應與接線故障","mode":"u7_adv","mediaLabel":"三大進階與實習破壞實驗室（切換下方 3 組實驗標籤親手操作！）","notesHtml":"\u003cp class=\"lesson-lead\">真實元件與理想模型有差距。觀察現象時，要分清楚是工作特性、接線方向，還是元件受損。\u003c/p>\u003ch3>實驗一：通道長度調變\u003c/h3>\u003cp>調大 λ，觀察飽和區輸出曲線由接近水平變成略為上升。汲極端夾止區延伸，使有效通道長度縮短。\u003c/p>\u003cp class='formula'>I\u003csub>D\u003c/sub> ≈ I\u003csub>D0\u003c/sub>(1 + λV\u003csub>DS\u003c/sub>)\u003c/p>\u003cp>這是局部近似；線性外推的交點不代表可以實際操作到該電壓。\u003c/p>\u003ch3>實驗二：體二極體\u003c/h3>\u003cp>常見三端離散 N-MOSFET 的 body 與 S 相連，形成由 S 指向 D 的寄生體二極體。低側開關把 D、S 接反時，負載可能經體二極體導通，閘極無法關掉這條路徑。\u003c/p>\u003ch3>實驗三：靜電損傷\u003c/h3>\u003cp>觸發模擬故障，觀察閘極絕緣失效後的結果，再按復原。這是電路故障示意，不是實際擊穿電壓或損傷機率的量測模型。\u003c/p>\u003ch3>實作前的判讀\u003c/h3>\u003cp>先斷電核對 D／G／S、共地與負載限流，再量測。不要用手指帶電觸碰閘極來重現 ESD；感性負載還需要適當的續流與突波處理。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>VGS = 0 而負載仍導通，不能直接判定閘極失效；先檢查 D／S 方向與其他電流路徑。\u003c/div>","observation":"依序切換三個實驗，分辨正常非理想效應、接反與損壞。"},{"id":"p08","chapter":"單元 8 · 量測原理","title":"接腳量測原理：接面與導通路徑","mode":"u8_pinlab","mediaLabel":"原理圖解：閘極接面、絕緣層與體二極體","notesHtml":"\u003cp class=\"lesson-lead\">先用結構預測電表讀值，再以量測紀錄檢查推論。實際操作已移到獨立 HTML。\u003c/p>\u003ch3>JFET\u003c/h3>\u003cp>找共同的接面端作為 G 候選腳，再以電阻檔確認另兩腳的通道。D、S 的區分仍需資料表或進一步測試。\u003c/p>\u003ch3>MOSFET\u003c/h3>\u003cp>G 與通道絕緣。常見三端離散元件的 body 接 S：N 通道體二極體由 S 指向 D，P 通道由 D 指向 S。\u003c/p>\u003ch3>充放電\u003c/h3>\u003cp>BS170 用正 VGS、BS250 用負 VGS 形成導通狀態；G-S 短路放電後，再看未充電的體二極體。\u003c/p>\u003ch3>操作順序\u003c/h3>\u003col>\u003cli>在實作頁選擇元件。\u003c/li>\u003cli>選擇電表與檔位。\u003c/li>\u003cli>量六組正反方向，必要時充放電後重測。\u003c/li>\u003c/ol>\u003cdiv class=\"checkpoint\">讀值為教學模型；真實元件腳序、電表極性與測試條件以資料表為準。\u003c/div>","observation":"比較 JFET 與 MOSFET 的導通路徑，再開啟獨立工作台練習。"},{"id":"p09","chapter":"單元 9 · 比較表與測驗","title":"整理、提問與十題自我檢核","mode":"u8_quiz","mediaLabel":"互動學習檢核中心（比較總表 ／ 學生視角 Q&A 翻卡 ／ 10 題統測＆實習即時批改測驗）","notesHtml":"\u003cp class=\"lesson-lead\">把結構、偏壓、工作區和量測現象串在一起。答對選項之後，還要能指出公式或判斷成立的條件。\u003c/p>\u003ch3>第一輪：比較三個家族\u003c/h3>\u003cp>用比較表確認三件事：是否有預建通道、閘極如何隔離、正常偏壓範圍為何。切換 N／P 通道時，同時檢查電壓符號與電流方向。\u003c/p>\u003ch3>第二輪：解開七個疑問\u003c/h3>\u003cp>問題卡涵蓋夾止與截止、反轉層、符號箭頭、開關工作區、雙模式控制、閘極浮接與電表量測。先口頭回答，再展開卡片核對。\u003c/p>\u003ch3>第三輪：完成十題\u003c/h3>\u003cp>測驗即時顯示答對數與解析。綠框表示正確選項，紅框表示選錯的選項，並保留文字回饋；可重新選答，適合課堂討論。\u003c/p>\u003ch3>算式檢查順序\u003c/h3>\u003col>\u003cli>辨認 N／P 通道及元件家族。\u003c/li>\u003cli>確認偏壓符號與工作區。\u003c/li>\u003cli>選公式並檢查 K 的定義。\u003c/li>\u003cli>檢查單位，以及結果是否符合曲線趨勢。\u003c/li>\u003c/ol>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>若算出的 ID 與動畫趨勢相反，先查偏壓符號與工作區，不要只重按計算機。\u003c/div>","observation":"先作答，再展開解析；用一句話說明自己判斷的依據。"},{"id":"p10","chapter":"單元 10 · 舊版素材參考","title":"影片回顧與原理圖卡","mode":"u9_video","mediaLabel":"Full HD 繁體中文旁白動畫影片播放器（支援 7 大章節一鍵跳轉）","notesHtml":"\u003cp class=\"lesson-lead\">此處保留原專案的影片與六張圖卡，方便離線授課。影片沿用原旁白。六張新版圖解可放大閱讀，各卡另附原始詳圖。\u003c/p>\u003ch3>影片使用方式\u003c/h3>\u003cp>用下方章節按鈕跳轉，或直接拖曳播放器時間軸。離開本單元會暫停影片，避免在背景繼續播放。\u003c/p>\u003ch3>六張圖卡的用途\u003c/h3>\u003cp>依序涵蓋家族與符號、JFET 夾止、兩種 MOSFET、雙曲線、進階效應與腳位量測。點圖可在新分頁開啟原圖。\u003c/p>\u003ch3>舊素材的閱讀限制\u003c/h3>\u003cp>原始詳圖、PDF 與影片沿用舊版；其中的通用化腳序、固定量測值及假貨判定，不視為已完成原廠核對或實測驗證。尤其 BS170 腳位請看本版單元 8。\u003c/p>\u003ch3>下載與離線攜帶\u003c/h3>\u003cp>\u003ca href='./FET_JFET_MOSFET_原理圖文講義.pdf' target='_blank' rel='noopener'>開啟原版 PDF 講義（未重製）\u003c/a>\u003c/p>\u003cp>搬移時複製整個 V3 資料夾，保留 index.html、影片、diagrams 與 PDF 的相對位置。\u003c/p>\u003cdiv class=\"checkpoint\">\u003cb>學習檢核\u003c/b>\u003cbr>能看懂影片之後，再回到互動單元調整參數，確認自己能預測變化。\u003c/div>","observation":"選一個章節觀看，再回到對應單元操作並說明因果關係。"}]</script>
 <script id="qaData" type="application/json">
 [
   {
@@ -579,7 +611,7 @@ button,select,input{touch-action:manipulation}
   const pages = JSON.parse(document.getElementById("pagesData").textContent);
   const STUDENT_QA = JSON.parse(document.getElementById("qaData").textContent);
   const QUIZ_DATA = JSON.parse(document.getElementById("quizData").textContent);
-  const DRAFT_KEY = "yucs_fet_studio_notes_v2_2";
+  const DRAFT_KEY = "yucs_fet_studio_notes_v3";
 
   try {
     const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
@@ -701,8 +733,240 @@ button,select,input{touch-action:manipulation}
         <stop offset="55%" stop-color="#ef4444" stop-opacity="0.45"/>
         <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
       </radialGradient>
-    </defs>`;
+    </defs>${materialDefs()}`;
   }
+
+// SVG components shared by the textbook and the practice bench.
+const art = {
+  ink: '#182839', white: '#f5f8fb', muted: '#abc1d2', blue: '#57c4f1',
+  holes: '#ffb587', depletion: '#e7c887', violet: '#bba2dc'
+};
+function label(x,y,value,size=14,color=art.white,anchor='start',weight=550) {
+  return `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}">${value}</text>`;
+}
+function trace(d,color,width=2,extra='') {
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+}
+function rect(x,y,w,h,fill,r=0) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+}
+function materialDefs() {
+  function grad(id,stops) {
+    return `<linearGradient id="${id}" x2=".85" y2="1">${stops.map(([at,c])=>`<stop offset="${at}%" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  }
+  return '<defs>'+grad('artMetal',[[0,'#c9d7df'],[30,'#eef5f6'],[49,'#a3b6c4'],[100,'#607785']])+
+    grad('artResin',[[0,'#535963'],[18,'#363d47'],[66,'#222832'],[100,'#101720']])+
+    grad('artN',[[0,'#a8e4f2'],[100,'#478fab']])+grad('artP',[[0,'#f4cbbd'],[100,'#cc927f']])+
+    grad('artLcd',[[0,'#a8baaa'],[42,'#dce7c9'],[100,'#b7c7ad']])+
+    '<pattern id="artGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#9db6d0" opacity=".12"/></pattern>'+
+    '<pattern id="artHatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-2 2l4 -4 M0 7l7 -7 M5 9l4 -4" stroke="#855d32" opacity=".39"/></pattern></defs>';
+}
+function panel(w,title,sub) {
+  return rect(18,16,w,518,art.ink,14)+rect(18,16,w,518,'url(#artGrid)',14)+
+    label(42,56,title,23,art.white,'start',730)+label(43,83,sub,14,art.muted);
+}
+function charge(x,y,kind,r=5) {
+  const hue=kind==='hole'?'#b85217':kind==='current'?'#d64d56':'#126b9b';
+  if(kind==='current') return `<path d="M${x-4} ${y}l4 -4 4 4 -4 4Z" fill="${hue}" stroke="#fff"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${hue}" stroke="#ecf9ff" stroke-width="1"/>`+
+    trace(`M${x-r*.48} ${y}h${r*.96}`,'#fff',1.2)+(kind==='hole'?trace(`M${x} ${y-r*.48}v${r*.96}`,'#fff',1.2):'');
+}
+// Each lane carries evenly spaced markers. Only transforms change between frames.
+function lane(x1,y1,x2,y2,count,kind,rate=.28,sweep=false) {
+  if(count<=0) return '';
+  return Array.from({length:count},(_,i)=>{
+    const phase=(i+.5)/count;
+    return `<g data-motion="${[x1,y1,x2-x1,y2-y1,phase,rate,Number(sweep)].join(',')}" transform="translate(${x1+(x2-x1)*phase} ${y1+(y2-y1)*phase})">${charge(0,0,kind)}</g>`;
+  }).join('');
+}
+function introScene(fam,n) {
+  const junction=fam==='jfet', enhancement=fam==='emos';
+  const current=lane(58,178,162,178,3,'current',.42)+lane(210,120,210,145,2,'current',.52);
+  return panel(420,'兩種控制方式','比較主動區的 NPN 與正常偏壓下的 FET')+
+    label(43,121,'NPN',15,art.violet)+trace('M57 178H164 M164 149V207 M164 161L210 134V111 M164 193L210 221V241',art.white,3)+
+    '<path d="m203 217 -14 -3 6 -9Z" fill="#f5f8fb"/>'+current+
+    label(59,163,'B',13)+label(222,127,'C',13)+label(222,237,'E',13)+label(267,173,'基極電流 Iᴮ',17)+label(267,199,'I꜀ ≈ β Iᴮ',16,art.muted)+
+    trace('M42 262H414','#435467',1)+label(43,296,(n?'N':'P')+' 通道 '+({jfet:'JFET',dmos:'D-MOSFET',emos:'E-MOSFET'})[fam],18)+
+    rect(154,320,56,135,n?'url(#artN)':'url(#artP)',4)+
+    (junction?rect(132,351,32,70,n?'url(#artP)':'url(#artN)',4):
+    rect(129,348,13,74,'url(#artMetal)',2)+rect(142,348,12,74,art.depletion))+
+    trace('M66 385H132 M180 320v-12 M180 455v15',art.white,2)+label(65,370,'G')+label(196,317,'D')+label(196,473,'S')+
+    (enhancement?trace('M160 331V444',n?'#16789c':'#bb6736',4):'')+
+    lane(enhancement?160:181,445,enhancement?160:181,330,4,n?'electron':'hole')+
+    label(242,357,junction?'逆偏 PN 接面':'SiO₂ 絕緣閘極',17)+
+    label(242,386,enhancement?'偏壓形成反轉層':'元件已有通道',15,art.muted)+
+    label(242,415,n?'電子由 S 移向 D':'電洞由 S 移向 D',15,art.muted)+
+    label(43,507,'剖面為導通示意，符號箭頭請對照右圖。',14,art.muted);
+}
+function junctionScene({n=true,vgs,id,top,bottom,pinch=false,leak=false,flow='carrier',vds}) {
+  const mid=236, left=133,right=339,y1=146,y2=397;
+  const opening=v=>Math.max(0,Math.min(1,v))*86;
+  const a=opening(top),b=opening(bottom);
+  const edge=(side)=>`M${side<0?left:right} ${y1} H${mid+side*a} Q${mid+side*a} 218 ${mid+side*(a+b)/2} 274 T${mid+side*b} ${y2} H${side<0?left:right} Z`;
+  let fig=panel(446,vds===undefined?'接面控制通道':'汲極端的局部夾止',`${n?'N':'P'} 通道 JFET　·　VGS = ${vgs.toFixed(1)} V`)+
+    rect(left,124,right-left,298,n?'url(#artN)':'url(#artP)',4)+
+    '<path d="m339 124 10 -7v296l-10 9Z" fill="#456a80"/>'+
+    [-1,1].map(s=>`<path d="${edge(s)}" fill="${art.depletion}"/><path d="${edge(s)}" fill="url(#artHatch)"/>`).join('')+
+    rect(107,177,27,191,n?'url(#artP)':'url(#artN)',5)+rect(338,177,27,191,n?'url(#artP)':'url(#artN)',5)+
+    trace('M66 272h41 M365 272h23',art.muted,3)+label(52,278,'G',17)+
+    rect(184,113,104,12,'url(#artMetal)',2)+rect(184,422,104,12,'url(#artMetal)',2)+
+    label(237,105,'D　汲極',15,art.white,'middle')+label(237,455,'S　源極',15,art.white,'middle');
+  if(vds!==undefined) {
+    [vds,vds/2,0].forEach((v,i)=>{const y=152+i*121;fig+=trace(`M365 ${y}h13`,art.muted)+label(385,y+5,v.toFixed(1)+' V',13,art.muted);});
+  }
+  if(pinch) fig+=rect(mid-6,125,12,34,'#f4ae5299',4);
+  if(id>.001&&!leak) {
+    const count=Math.min(10,Math.max(2,Math.ceil(id*.8)));
+    const offset=Math.min(6,Math.min(a,b)*.28);
+    if(flow!=='conv') fig+=lane(mid-offset,415,mid-offset,128,count,n?'electron':'hole',.23+id*.02,pinch);
+    if(flow!=='carrier') fig+=lane(mid+offset,n?128:415,mid+offset,n?415:128,count,'current',.23+id*.02);
+  }
+  if(leak) fig+=lane(n?73:194,272,n?194:73,272,4,'current');
+  const caption=leak?'閘極接面順偏，出現閘極電流。':!b&&!a?'截止：空乏區閉合，模型電流為零。':pinch?'局部夾止：載子仍可穿越汲極端高電場。':'斜線為空乏區，中間保留導電通道。';
+  return fig+label(41,488,caption,15)+label(41,512,flow==='both'?'圓形為載子，紅色菱形為傳統電流。':flow==='conv'?'紅色菱形表示傳統電流。':'帶符號的圓點表示多數載子。',13,art.muted);
+}
+function led(x,y,intensity) {
+  const light=Math.max(0,Math.min(1,intensity));
+  return `<g transform="translate(${x} ${y})">`+
+    (light?`<circle r="29" fill="url(#ledGlowRed)" opacity="${.28+.72*light}"/>`:'')+
+    trace('M-5 9v13 M5 9v13','#aebac4',3)+
+    `<path d="M-11 9V-3a11 11 0 0122 0V9h2v5h-26V9Z" fill="${light?'#cf4949':'#623f4c'}" stroke="#d8aba5"/>`+
+    trace('M-6 -4q0 -5 5 -6','#fff',2,'opacity=".7"')+'</g>';
+}
+function mosScene({depletion,vgs,thickness,id,pinout=false}) {
+  const t=Math.max(0,Math.min(33,thickness*.55));
+  let fig=panel(474,depletion?'預建通道的載子濃度':'閘極下方的反轉層',`N 通道 ${depletion?'D':'E'}-MOSFET　·　VGS = ${vgs.toFixed(1)} V`)+
+    '<path d="m57 203 15 -11h355l-13 11Z" fill="#edc9b9"/><path d="m414 203 13 -11v129l-13 11Z" fill="#ad7666"/>'+
+    rect(57,203,357,129,'url(#artP)',2)+
+    '<path d="M64 203h78v38q0 21 -21 21H64Z M332 203h76v59h-55q-21 0 -21 -21Z" fill="url(#artN)" stroke="#527b8c"/>'+
+    (vgs>0?rect(142,203,190,Math.min(62,15+vgs*9),'#f0d3a6'):'')+
+    (depletion?trace('M141 204v19h191v-19','#34748d',1,'stroke-dasharray="4 3"'):'')+
+    (t>0?rect(139,203,196,t,'#62c9eb'):'')+
+    rect(135,190,204,13,art.depletion,1)+rect(144,172,185,18,'url(#artMetal)',2)+
+    rect(72,193,65,10,'url(#artMetal)',1)+rect(337,193,64,10,'url(#artMetal)',1)+
+    trace('M104 193v-40 M370 193v-40 M236 171v-40',art.muted,2)+
+    label(104,143,'S',19,art.white,'middle')+label(370,143,'D',19,art.white,'middle')+label(236,122,'G',19,art.white,'middle')+
+    label(100,243,'N⁺',19,art.ink,'middle')+label(369,243,'N⁺',19,art.ink,'middle')+
+    label(236,309,'P 型基底',17,art.ink,'middle')+label(236,165,'SiO₂ 氧化層',13,art.muted,'middle')+
+    (id>.001?lane(127,204+t*.42,346,204+t*.42,Math.min(11,Math.max(2,Math.ceil(id))),'electron',.22+id*.018):'');
+  const holes=Array.from({length:6},(_,i)=>charge(154+i*33,Math.max(222+t,232+Math.min(49,Math.max(0,vgs)*12))+(i%2)*5,'hole',4)).join('');
+  fig+=holes+trace('M43 355H464','#405365',1);
+  if(pinout) {
+    fig+='<g transform="translate(70 371) scale(.37)">'+packageDrawing('BS170',[1,2,3].map((n)=>['D','G','S'][n-1]),null,null)+'</g>'+
+      label(201,404,'BS170 · TO-92',19)+label(201,434,'平面朝前　1 D　2 G　3 S',15)+label(201,465,'以 G–S 下拉電阻固定關斷狀態。',14,art.muted);
+  } else {
+    const summary=depletion?(vgs<=-4?'截止':vgs<0?'負偏壓使通道空乏':vgs===0?'零偏壓已有通道':'正偏壓增加通道電子'):(vgs===0?'表面尚未反轉':vgs<2?'電場排斥表面電洞':vgs===2?'剛達臨界電壓':'電子反轉層連接源、汲極');
+    fig+=label(45,399,summary,21)+label(45,432,`模型汲極電流　${id.toFixed(2)} mA`,16,art.muted)+
+      label(45,488,depletion?'藍色為導電通道，圓點表示移動電子。':'負載示意：電源 → 限流電阻 → LED → D。',14,art.muted);
+    if(!depletion) fig+=led(405,390,id/6)+label(405,438,id>.001?'LED 導通':'LED 熄滅',13,art.white,'middle');
+  }
+  return fig;
+}
+function packageDrawing(name,roles,red,black) {
+  let pins='';
+  for(let i=1;i<=3;i++) {
+    const x=100+(i-1)*60;
+    pins+=`<rect data-pin="${i}" x="${x-3}" y="117" width="6" height="90" rx="1" fill="url(#artMetal)" stroke="#8996a1"/>`+
+      `<text data-pin-label="${i}" x="${x}" y="238" text-anchor="middle" font-size="17" font-weight="650" fill="currentColor">${i}${roles?' '+roles[i-1]:''}</text>`;
+  }
+  function probe(pin,other,color,tone) {
+    if(!pin) return '';
+    const x=100+(pin-1)*60,side=pin<other?-1:1;
+    return `<g data-probe="${color}" transform="translate(${x} 184) scale(${side} 1)">`+
+      trace('M67 21q10 4 15 15t18 16',tone,4)+
+      '<path d="m0 0 27 4 -3 6Z" fill="url(#artMetal)" stroke="#768795" stroke-width=".7"/>'+
+      `<path d="m23 4 2 -5 6 1 -1 5 39 12q5 2 2 9l-45 -13 -2 4 -5 -2Z" fill="${tone}" stroke="#202932" stroke-width=".85"/>`+
+      trace('M34 9l30 8','#fff',1.4,'opacity=".48"')+'</g>';
+  }
+  return pins+'<path d="M69 128V61Q71 38 96 33Q153 21 213 30Q240 34 251 51V126l-10 12H81Z" fill="url(#artResin)" stroke="#111922" stroke-width="2"/>'+
+    '<path d="M77 58q81 -20 166 -4l-5 73H79Z" fill="#333a44"/>'+trace('M81 57q75 -15 151 -7','#76818c',1.6)+
+    label(160,87,name,20,'#e7e6df','middle',700)+label(160,111,'TO-92',12,'#bac0c2','middle')+
+    probe(black,red,'black','#273342')+probe(red,black,'red','#b73443');
+}
+
+
+function meterDrawing(analog,reading,mode) {
+  const name=analog?'指針式三用電表':'數位三用電表';
+  let face=rect(32,18,256,210,'#1d2c3b',26)+rect(39,22,242,200,'#414d53',20)+
+    trace('M53 48q0 -15 14 -15h187','#68777a',2);
+  if(analog) {
+    const cx=160,cy=142,r=94;
+    function point(deg,radius){const a=deg*Math.PI/180;return [cx+radius*Math.cos(a),cy-radius*Math.sin(a)];}
+    face+=rect(53,37,214,116,'#f2eee1',9)+trace('M73.5 105.3A94 94 0 0 1 246.5 105.3','#4f5854',1.2);
+    for(let i=0;i<=24;i++){
+      const angle=157-i*134/24,start=point(angle,r),end=point(angle,r-(i%4===0?9:4));
+      face+=trace('M'+start.join(' ')+'L'+end.join(' '),'#57625b',i%4===0?1.5:1);
+    }
+    const tip=point(reading?.on?63:157,89);
+    face+=label(65,128,'∞',14,'#43534e')+label(239,128,'0 Ω',12,'#43534e','middle')+
+      label(160,109,'Ω',16,'#57625b','middle')+trace('M160 142L'+tip.join(' '),'#a52e36',2)+
+      '<circle cx="160" cy="142" r="5" fill="#3a4343"/>';
+  } else {
+    face+=rect(55,43,210,92,'#182326',7)+rect(61,49,198,80,'url(#artLcd)',4)+
+      label(74,70,mode==='ohm'?'Ω　電阻':'二極體測試',11,'#455747')+
+      label(249,109,reading?.text||'— — —',reading?.text.length>7?18:33,'#203329','end',650);
+  }
+  const knobY=analog?179:170;
+  const knobAngle=analog||mode==='ohm'?34:-34;
+  face+=`<g transform="translate(160 ${knobY})"><circle r="23" fill="#223039" stroke="#758483"/><circle r="18" fill="#3b494f"/><g transform="rotate(${knobAngle})"><path d="M-4 -17H4V13H-4Z" fill="#49585e"/><path d="M0 -16v8" stroke="#f3e8d1" stroke-width="3"/></g></g>`+
+    label(65,190,'COM',11,'#e5ecec','middle')+label(249,190,'V Ω',11,'#e5ecec','middle')+
+    '<circle cx="65" cy="206" r="9" fill="#151b20" stroke="#829090"/><circle cx="249" cy="206" r="9" fill="#9c3441" stroke="#df8790"/>'+
+    label(128,knobY-20,'▷|',10,'#f2ebda','end')+label(193,knobY-20,'Ω',10,'#f2ebda');
+  return `<svg viewBox="0 0 320 246" role="img" aria-label="${name}，${reading?.text||'尚未量測'}">${materialDefs()}${face}</svg>`;
+}
+function principlePlate(mos) {
+  // N-channel, common three-terminal teaching model.
+  let body=rect(5,8,430,204,art.ink,12)+rect(5,8,430,204,'url(#artGrid)',12);
+  if(mos){
+    body+=trace('M77 118h39 M116 79v68 M132 76v20 M132 106v17 M132 133v18 M132 82h37V45h57 M132 144h37v35h57 M169 63h49v35 M218 119v44h-49',art.white,3)+
+      '<path d="m207 119 11 -19 11 19Z" fill="#ffbe8a"/>'+trace('M206 98h24',art.holes,3)+
+      label(65,124,'G',17)+label(234,51,'D',17)+label(234,185,'S',17)+
+      label(283,93,'N 通道',18)+label(283,122,'體二極體',16,art.muted)+label(283,149,'S → D',18,art.holes);
+  }else{
+    body+=rect(129,49,82,122,'url(#artN)',3)+rect(118,81,30,61,'url(#artP)',4)+
+      trace('M73 112h45 M170 49V33 M170 171v20',art.white,3)+label(56,116,'G')+label(182,38,'D')+label(182,196,'S')+
+      label(245,88,'N 通道',18)+label(245,118,'P 型閘極接面',15,art.holes)+label(245,148,'D、S 之間有通道',15,art.muted);
+  }
+  const prefix=mos?'principle-mos-':'principle-jfet-';
+  const content=(materialDefs()+body).replaceAll('id="art','id="'+prefix+'art').replaceAll('url(#art','url(#'+prefix+'art');
+  return `<svg viewBox="0 0 440 220" role="img" aria-label="${mos?'N-MOS 體二極體由源極通往汲極':'N-JFET 閘極接面與源汲通道'}">${content}</svg>`;
+}
+function plotGrid(x,y,width,height,stepX,stepY,originX=x) {
+  let d='';
+  for(let at=originX+Math.ceil((x-originX)/stepX)*stepX;at<=x+width;at+=stepX) d+=`M${at} ${y}v${height}`;
+  for(let at=y+height;at>=y;at-=stepY) d+=`M${x} ${at}h${width}`;
+  return rect(x,y,width,height,'#f4f8fa',4)+trace(d,'#dce6eb',1);
+}
+function bodyDiodeScene(reversed,channel,on,vgs) {
+  let body=rect(37,76,506,422,art.ink,12)+rect(37,76,506,422,'url(#artGrid)',12)+
+    label(59,115,'基底與源極的金屬跨接',21)+label(59,143,'N 通道 MOSFET 的剖面與等效路徑',14,art.muted)+
+    rect(72,222,430,106,'url(#artP)',3)+rect(82,222,67,54,'#d79582',2)+
+    rect(153,222,78,54,'url(#artN)',3)+rect(400,222,89,54,'url(#artN)',3)+
+    rect(87,211,138,11,'url(#artMetal)',1)+rect(407,211,75,11,'url(#artMetal)',1)+
+    rect(231,211,169,11,art.depletion)+rect(242,199,147,12,'url(#artMetal)',2)+
+    trace('M154 210v-30 M316 199v-19 M444 210v-30',art.muted,2)+
+    label(154,173,'S',17,art.white,'middle')+label(316,173,'G',17,art.white,'middle')+label(444,173,'D',17,art.white,'middle')+
+    label(115,252,'P⁺',16,art.ink,'middle')+label(190,252,'N⁺',16,art.ink,'middle')+label(441,252,'N⁺',16,art.ink,'middle')+
+    label(281,304,'P 型基底',16,art.ink,'middle');
+  if(channel) body+=rect(230,222,171,10,art.blue)+lane(reversed?400:231,227,reversed?231:400,227,5,'electron');
+  body+=trace('M112 396h151 M297 396h135',art.muted,3)+
+    '<path d="M263 376l34 20 -34 20Z" fill="#ffbf95"/>'+trace('M298 375v42',art.holes,3)+
+    label(97,403,'S',19,art.white,'end')+label(445,403,'D',19)+
+    (reversed?lane(119,396,428,396,7,'current'):'')+
+    label(60,462,reversed?'紅色菱形：順向電流經體二極體。':'正常接線時，體二極體承受逆向偏壓。',16,art.muted);
+  const high=reversed?'S':'D',ground=reversed?'D':'S';
+  body+=rect(559,76,325,422,'#f5f0fc',12)+label(583,115,'LED 負載測試',21,'#3a1a5c')+
+    label(590,158,'+5 V',16,'#3b4e60')+trace('M609 169v14 m0 28v20 M609 264v27','#586a79',2)+
+    rect(600,182,18,29,'#ceb186',3)+trace('M600 189h18 M600 201h18','#84634e',3)+label(640,201,'限流電阻　1 kΩ',16,'#37495a')+
+    led(609,245,on?1:0)+label(640,252,on?'LED 亮':'LED 滅',16,'#37495a')+
+    rect(586,292,48,54,art.ink,5)+label(610,314,high,15,art.white,'middle')+label(610,337,ground,15,art.white,'middle')+
+    trace('M609 346v14m-13 1h26m-22 5h18m-14 5h10','#586a79',2)+
+    label(650,320,reversed?'D、S 對調':'D、S 正確',16,'#37495a')+
+    label(584,420,'VGS = '+vgs.toFixed(1)+' V',18,'#3a1a5c')+
+    label(584,450,reversed?'關閉通道後，二極體仍可供電。':channel?'反轉層已形成。':'閘極關閉，負載熄滅。',15,'#37495a');
+  return body;
+}
+
 
   function drawSymbolSVG(cx, cy, scale, fam, nChan, xray, simplified) {
     const cArr = nChan ? "#1d6fa5" : "#c96a1b";
@@ -717,7 +981,7 @@ button,select,input{touch-action:manipulation}
         g += `<rect x="-26" y="-34" width="11" height="68" rx="2" fill="#fde047" stroke="#ca8a04" opacity="0.85"/>
               <rect x="-15" y="-38" width="28" height="76" rx="4" fill="${nChan ? '#fee2e2' : '#dbeafe'}" opacity="0.65"/>
               ${fam === "dmos" ? `<rect x="-15" y="-34" width="10" height="68" fill="${nChan ? '#93c5fd' : '#fdba74'}" opacity="0.9"/>` : ""}
-              <text x="0" y="-47" text-anchor="middle" font-size="9.5" fill="#854d0e" font-weight="700">黃色縫隙＝SiO₂ 玻璃絕緣層</text>`;
+              <text x="0" y="-76" text-anchor="middle" font-size="9.5" fill="#854d0e" font-weight="700">黃色縫隙＝SiO₂ 玻璃絕緣層</text>`;
       }
     }
     g += `<circle cx="0" cy="0" r="46" fill="${xray ? 'none' : '#fdfcff'}" stroke="${cBody}" stroke-width="2.6"/>`;
@@ -764,7 +1028,7 @@ button,select,input{touch-action:manipulation}
       if (nChan) {
         g += `<line x1="-7" y1="21" x2="18" y2="21" stroke="#d63939" stroke-width="3" marker-end="url(#arrRed)"/>`;
       } else {
-        g += `<line x1="19" y1="-21" x2="-5" y2="-21" stroke="#d63939" stroke-width="3" marker-end="url(#arrRed)"/>`;
+        g += `<line x1="19" y1="21" x2="-5" y2="21" stroke="#d63939" stroke-width="3" marker-end="url(#arrRed)"/>`;
       }
       g += `<text x="-64" y="4" text-anchor="end" font-size="13" font-weight="700" fill="#1e293b">G</text>`;
     }
@@ -792,63 +1056,29 @@ button,select,input{touch-action:manipulation}
     const chanNote = fam === "emos"
       ? "② 三段虛線：天生斷路（常閉，VGS 超過 VT 才造橋）"
       : "② 連續實線：預建通道（VGS=0、飽和區時 ID≈IDSS）";
-    const arrNote = nChan
+    const arrNote = fam==="jfet" ? (nChan?"③ 閘極箭頭由 P 型閘極指向 N 通道。":"③ 閘極箭頭由 P 通道指向 N 型閘極。") : nChan
       ? "③ 中間箭頭朝內 ◀（P 指向 N 通道）"
-      : "③ 中間箭頭朝外 ▶（N 通道指向 P）";
+      : "③ 基體箭頭向外，由 P 通道指向 N 型基體。";
 
     return `<svg viewBox="0 0 920 550" aria-label="BJT與FET比較及六大符號透視">
       ${svgDefs()}
-      <!-- Left Card: BJT vs FET -->
-      <rect x="18" y="16" width="420" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
-      <text x="228" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#3a1a5c">一、為什麼從 BJT 進化到 FET？</text>
-
-      <!-- BJT Spring Door Box -->
-      <rect x="34" y="64" width="388" height="202" rx="11" fill="#fffaf0" stroke="#e9c88b" stroke-width="1.8"/>
-      <text x="50" y="90" font-size="14.5" font-weight="700" fill="#9a4d0a">🔧 BJT 雙極性電晶體（電流控制：出力推彈簧門）</text>
-      <!-- Pipe & Spring Door -->
-      <rect x="235" y="106" width="54" height="132" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
-      <line x1="82" y1="172" x2="228" y2="172" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6 4"/>
-      <rect x="226" y="146" width="12" height="52" rx="3" fill="#b45309"/>
-      <text x="148" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">必須持續灌 IB &gt; 0</text>
-      <text x="148" y="196" text-anchor="middle" font-size="11.5" fill="#78350f">手一放開彈簧門就關！</text>
-      <text x="348" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">IC = β · IB</text>
-      <text x="348" y="172" text-anchor="middle" font-size="11.5" fill="#64748b">Rin 僅數 kΩ</text>
-      <text x="348" y="194" text-anchor="middle" font-size="11.5" fill="#b91c1c">耗費前級驅動電流</text>
-
-      <!-- FET Electric Field Box -->
-      <rect x="34" y="282" width="388" height="234" rx="11" fill="#faf7fe" stroke="#d4bdf0" stroke-width="2"/>
-      <text x="50" y="308" font-size="14.5" font-weight="700" fill="#3a1a5c">⚡ FET 場效電晶體（電場隔空控制：IG ≒ 0 穩態近似）</text>
-      <!-- Gate Plate + Gap + Channel -->
-      <rect x="136" y="346" width="20" height="114" rx="4" fill="#334155"/>
-      <text x="118" y="405" text-anchor="end" font-size="13" font-weight="700" fill="#1e293b">閘極 G<tspan x="118" dy="17" fill="#0f766e">(加 VGS)</tspan></text>
-      <rect x="158" y="346" width="22" height="114" rx="3" fill="url(#sio2Grad)" stroke="#ca8a04" stroke-width="1.5"/>
-      <text x="169" y="337" text-anchor="middle" font-size="11" font-weight="700" fill="#a16207">絕緣阻隔 (IG≈0)</text>
-      <rect x="182" y="330" width="76" height="148" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
-      <text x="220" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">汲極 D</text>
-      <text x="220" y="496" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">源極 S (載子源頭)</text>
-      <!-- Electric Field Waves -->
-      <path d="M160,368 Q175,368 192,368 M160,403 Q175,403 192,403 M160,438 Q175,438 192,438" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrGold)"/>
-      <text x="338" y="372" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">電表量 G-S 近乎開路</text>
-      <text x="338" y="396" text-anchor="middle" font-size="12" fill="#334155">Rin = 10⁹ ～ 10¹⁴ Ω</text>
-      <text x="338" y="420" text-anchor="middle" font-size="12" fill="#0f766e" font-weight="700">單極性多數載子導電</text>
-      <text x="338" y="444" text-anchor="middle" font-size="11.5" fill="#64748b">電場控制 · 適合積體化</text>
-
-      <!-- Right Card: Interactive Symbol X-Ray -->
+      ${introScene(fam,nChan)}
+<!-- Right Card: Interactive Symbol X-Ray -->
       <rect x="454" y="16" width="448" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
-      <text x="678" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#3a1a5c">二、六大電路符號「三步秒殺」互動鏡</text>
+      <text x="678" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#3a1a5c">電路符號與結構透視</text>
       <rect x="474" y="62" width="408" height="36" rx="8" fill="#f5f0fc"/>
       <text x="678" y="85" text-anchor="middle" font-size="14.5" font-weight="700" fill="#3a1a5c">${chStr} · ${famNames[fam]}</text>
 
       ${state.u1Simp && fam !== "jfet" ? `
         <text x="580" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a5c">高職課本標準四腳符號</text>
-        ${drawSymbolSVG(580, 225, 1.32, fam, nChan, state.u1Xray, false)}
+        ${drawSymbolSVG(580, 229, 1.12, fam, nChan, state.u1Xray, false)}
         <text x="580" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#1d6fa5">中間 B 箭頭：${nChan ? '朝內 ◀ (P→N)' : '朝外 ▶ (P→N)'}</text>
 
         <text x="780" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">IC 簡化三腳符號 (省去B)</text>
         ${drawSymbolSVG(780, 225, 1.32, fam, nChan, false, true)}
         <text x="780" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">${nChan ? '源極 S 箭頭朝外 ▶ (電流流出)' : '源極箭頭朝內 ◀ (電流流入)'}</text>
       ` : `
-        ${drawSymbolSVG(678, 222, 1.62, fam, nChan, state.u1Xray, false)}
+        ${drawSymbolSVG(678, 234, 1.50, fam, nChan, state.u1Xray, false)}
       `}
 
       <!-- 3-Step Callout Cards -->
@@ -857,10 +1087,10 @@ button,select,input{touch-action:manipulation}
       <text x="490" y="408" font-size="13.5" font-weight="700" fill="${fam === 'emos' ? '#c2410c' : '#0f766e'}">${chanNote}</text>
       <text x="490" y="438" font-size="13.5" font-weight="700" fill="${nChan ? '#1d6fa5' : '#c96a1b'}">${arrNote}</text>
       <rect x="488" y="454" width="380" height="48" rx="7" fill="#fff4db" stroke="#e4be6e"/>
-      <text x="678" y="475" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6e4b0c">★ 口訣：箭頭在中間看 PN（N內P外），箭頭在源極看電流！</text>
+      <text x="678" y="475" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6e4b0c">先找箭頭所在端點，再判讀方向。</text>
       <text x="678" y="494" text-anchor="middle" font-size="12" fill="#785616">${state.showValues ? (fam === 'emos' ? (nChan ? '導通條件：VGS ≧ VT (例 +2V)，VGS=0V 時 ID=0' : '導通條件：VGS ≦ VT (例 -2V)，VGS=0V 時 ID=0') : (nChan ? '控制範圍：VP (-4V) ≦ VGS ≦ 0V (D-MOS 可正偏增強)' : '控制範圍：0V ≦ VGS ≦ VP (+4V) (D-MOS 可負偏增強)')) : '按右上角「⚡ 顯示電氣數值 (V)」可查看導通偏壓條件'}</text>
 
-      <g id="dynAnimLayer"></g>
+
     </svg>`;
   }
 
@@ -916,59 +1146,13 @@ button,select,input{touch-action:manipulation}
 
     return `<svg viewBox="0 0 920 550" aria-label="JFET內部空乏區擠壓動畫">
       ${svgDefs()}
-      <!-- Left Physical Cross-Section -->
-      <rect x="18" y="16" width="444" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
-      <text x="240" y="45" text-anchor="middle" font-size="16.5" font-weight="700" fill="#3a1a5c">${nChan ? 'N 通道 JFET（多數載子：藍色自由電子 e⁻）' : 'P 通道 JFET（多數載子：橘色電洞 h⁺）'}</text>
-
-      <!-- Top Drain Terminal -->
-      <rect x="190" y="64" width="140" height="32" rx="6" fill="#334155"/>
-      <text x="260" y="85" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">汲極 Drain (D) ${nChan ? '+VDD' : '-VDD'}</text>
-
-      <!-- Semiconductor Channel Pipe -->
-      <rect x="${chLeft}" y="96" width="240" height="364" fill="${nChan ? '#dbeafe' : '#ffedd5'}" stroke="${nChan ? '#2563eb' : '#ea580c'}" stroke-width="2.6"/>
-
-      <!-- Left & Right Depletion Regions -->
-      <rect x="${chLeft}" y="126" width="${depW}" height="304" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="1.6" opacity="0.92"/>
-      <rect x="${chRight - depW}" y="126" width="${depW}" height="304" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="1.6" opacity="0.92"/>
-
-      <!-- Gate P+ / N+ Blocks -->
-      <rect x="92" y="156" width="54" height="244" rx="6" fill="${nChan ? '#fca5a5' : '#93c5fd'}" stroke="${nChan ? '#b91c1c' : '#1d4ed8'}" stroke-width="2.4"/>
-      <text x="119" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="${nChan ? '#7f1d1d' : '#1e3a8a'}">閘極 G</text>
-      <text x="119" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="${nChan ? '#7f1d1d' : '#1e3a8a'}">(${nChan ? 'P+' : 'N+'})</text>
-
-      <rect x="374" y="156" width="54" height="244" rx="6" fill="${nChan ? '#fca5a5' : '#93c5fd'}" stroke="${nChan ? '#b91c1c' : '#1d4ed8'}" stroke-width="2.4"/>
-      <text x="401" y="275" text-anchor="middle" font-size="14" font-weight="700" fill="${nChan ? '#7f1d1d' : '#1e3a8a'}">閘極 G</text>
-      <text x="401" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="${nChan ? '#7f1d1d' : '#1e3a8a'}">(${nChan ? 'N+' : 'P+'})</text>
-      <!-- Fix right gate label to match left gate type! -->
-      <rect x="374" y="280" width="54" height="22" fill="${nChan ? '#fca5a5' : '#93c5fd'}"/>
-      <text x="401" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="${nChan ? '#7f1d1d' : '#1e3a8a'}">(${nChan ? 'P+' : 'N+'})</text>
-
-      <!-- Gate Bias Tag -->
-      <line x1="42" y1="278" x2="92" y2="278" stroke="#334155" stroke-width="2.8"/>
-      <rect x="26" y="232" width="64" height="36" rx="6" fill="${isFwdLeak ? '#fee2e2' : '#f1f5f9'}" stroke="${isFwdLeak ? '#dc2626' : '#64748b'}"/>
-      <text x="58" y="255" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isFwdLeak ? '#b91c1c' : '#1e293b'}">${vgs >= 0 ? '+' : ''}${vgs.toFixed(1)}V</text>
-
-      <!-- Dynamic Particle Layer -->
-      <g id="dynAnimLayer" data-unit="u2" data-id="${id.toFixed(3)}" data-dep="${depW}" data-nchan="${nChan ? 1 : 0}" data-leak="${isFwdLeak ? 1 : 0}"></g>
-
-      ${isCutoff ? `<rect x="166" y="255" width="188" height="44" rx="8" fill="#991b1b" opacity="0.92"/>
-        <text x="260" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">⛔ 空乏區貼合封死 (ID=0)</text>` : ''}
-
-      ${isFwdLeak ? `<rect x="135" y="242" width="250" height="62" rx="8" fill="#b91c1c" opacity="0.95"/>
-        <text x="260" y="268" text-anchor="middle" font-size="14" font-weight="700" fill="#fde047">🚨 警告：PN 順向偏壓漏電！</text>
-        <text x="260" y="291" text-anchor="middle" font-size="12" fill="#fff">JFET 絕不可工作於順偏區！</text>` : ''}
-
-      <!-- Bottom Source Terminal -->
-      <rect x="170" y="460" width="180" height="32" rx="6" fill="#334155"/>
-      <text x="260" y="481" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">源極 Source (S = 0V 載子源頭)</text>
-      <text x="260" y="516" text-anchor="middle" font-size="12" fill="#475569">有效通道寬度：<tspan font-weight="700" fill="#3a1a5c">${Math.max(0, Math.round((1 - ratio)*100))}%</tspan> ｜ 暖黃色：無載子空乏區</text>
-
-      <!-- Right Transfer Curve Card -->
+      ${junctionScene({n:nChan,vgs,id,top:(1-ratio)*.52,bottom:1-ratio,leak:isFwdLeak,flow:state.flowMode})}
+<!-- Right Transfer Curve Card -->
       <rect x="478" y="16" width="424" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
       <text x="690" y="45" text-anchor="middle" font-size="16.5" font-weight="700" fill="#3a1a5c">肖克利轉移特性曲線 ID − VGS</text>
       <text x="690" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">ID = IDSS × (1 − VGS / VP)²</text>
 
-      <!-- Grid & Axes -->
+      ${plotGrid(518,103,344,oy-103,scaleX,2*scaleY,ox)}
       <line x1="518" y1="${oy}" x2="862" y2="${oy}" stroke="#334155" stroke-width="2.4"/>
       <line x1="${ox}" y1="${oy + 8}" x2="${ox}" y2="102" stroke="#334155" stroke-width="2.4"/>
       <text x="${ox}" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">ID (mA)</text>
@@ -996,7 +1180,7 @@ button,select,input{touch-action:manipulation}
         ${isCutoff ? '截止模型：ID ≈ 0 mA（不延用平方公式）' : isFwdLeak ? '接面順偏：不適用正常轉移公式' : `ID = 8 × (1 − (${vgs.toFixed(1)}) / (${vp.toFixed(1)}))² = ${id.toFixed(2)} mA`}
       </text>
       <text x="690" y="497" text-anchor="middle" font-size="12.5" fill="#475569">
-        ${state.showValues ? `互導靈敏度 gm = ${gm.toFixed(2)} mA/V (最大 gm0 = ${gm0.toFixed(1)} mA/V)` : '速算口訣：VGS = 0.5 VP 時 ID = 1/4 IDSS；VGS = 0.3 VP 時 ID ≒ 1/2 IDSS'}
+        ${state.showValues ? `互導靈敏度 gm = ${gm.toFixed(2)} mA/V (最大 gm0 = ${gm0.toFixed(1)} mA/V)` : 'VGS = VP／2 時，ID 降至 IDSS 的四分之一。'}
       </text>
     </svg>`;
   }
@@ -1083,61 +1267,8 @@ button,select,input{touch-action:manipulation}
 
     return `<svg viewBox="0 0 920 550" aria-label="夾止瀑布機制與輸出特性曲線">
       ${svgDefs()}
-      <!-- Left Card: Wedge Depletion & Waterfall -->
-      <rect x="18" y="16" width="448" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
-      <text x="242" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#3a1a5c">楔形空乏區 ＆「夾止瀑布」載子加速透視</text>
-
-      <rect x="175" y="64" width="134" height="30" rx="6" fill="#334155"/>
-      <text x="242" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">汲極 D (+${vds.toFixed(1)}V)</text>
-
-      <!-- Channel Pipe -->
-      <rect x="126" y="94" width="232" height="364" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
-
-      <!-- Wedge Depletion Polygons (thick at top near +VDS, thin at bottom near 0V!) -->
-      <polygon points="126,118 ${126 + wTop},130 ${126 + wBot},426 126,436" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
-      <polygon points="358,118 ${358 - wTop},130 ${358 - wBot},426 358,436" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
-
-      <!-- Gate Blocks -->
-      <rect x="82" y="158" width="48" height="236" rx="6" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.2"/>
-      <text x="106" y="275" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">G<tspan x="106" dy="16">${vgs.toFixed(1)}V</tspan></text>
-      <rect x="354" y="158" width="48" height="236" rx="6" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.2"/>
-      <text x="378" y="275" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">G<tspan x="378" dy="16">${vgs.toFixed(1)}V</tspan></text>
-
-      <!-- Golden High-Field Waterfall Sweep Zone when Pinched Off! -->
-      ${isPinched ? `
-        <rect x="224" y="98" width="36" height="68" rx="10" fill="url(#waterfallGrad)" stroke="#f59e0b" stroke-width="2"/>
-        <line x1="242" y1="162" x2="242" y2="104" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arrRed)"/>
-        <rect x="28" y="102" width="142" height="44" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
-        <text x="99" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">⚡ 夾止強電場瀑布</text>
-        <text x="99" y="138" text-anchor="middle" font-size="11" fill="#92400e">電子瞬間高速吸進 D！</text>
-      ` : ''}
-
-      <!-- 3 Live Channel Voltage Probes (Requested by Student Reviewer!) -->
-      <g font-size="11" font-weight="700">
-        <line x1="358" y1="134" x2="408" y2="134" stroke="#b45309" stroke-dasharray="3 2"/>
-        <rect x="404" y="118" width="56" height="32" rx="5" fill="#fef3c7" stroke="#d97706"/>
-        <text x="432" y="132" text-anchor="middle" fill="#92400e">上:${topPot}V</text>
-        <text x="432" y="145" text-anchor="middle" font-size="9.5" fill="#b45309">逆偏${(topPot-vgs).toFixed(1)}V</text>
-
-        <line x1="358" y1="276" x2="408" y2="276" stroke="#0f766e" stroke-dasharray="3 2"/>
-        <rect x="408" y="260" width="52" height="32" rx="5" fill="#ecfdf5" stroke="#10b981"/>
-        <text x="434" y="274" text-anchor="middle" fill="#065f46">中:${midPot}V</text>
-        <text x="434" y="287" text-anchor="middle" font-size="9.5" fill="#047857">逆偏${(midPot-vgs).toFixed(1)}V</text>
-
-        <line x1="358" y1="422" x2="408" y2="422" stroke="#1d4ed8" stroke-dasharray="3 2"/>
-        <rect x="404" y="406" width="56" height="32" rx="5" fill="#eff6ff" stroke="#3b82f6"/>
-        <text x="432" y="420" text-anchor="middle" fill="#1e40af">下:0.0V</text>
-        <text x="432" y="433" text-anchor="middle" font-size="9.5" fill="#1d4ed8">逆偏${(0-vgs).toFixed(1)}V</text>
-      </g>
-
-      <!-- Dynamic Electrons Layer -->
-      <g id="dynAnimLayer" data-unit="u3" data-id="${id.toFixed(3)}" data-pinch="${isPinched ? 1 : 0}" data-wbot="${wBot}" data-wtop="${wTop}" data-vds="${vds}"></g>
-
-      <rect x="166" y="458" width="152" height="30" rx="6" fill="#334155"/>
-      <text x="242" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">源極 S (0.0V 接地)</text>
-      <text x="242" y="514" text-anchor="middle" font-size="12" fill="#475569">觀察：上方電位高 → 逆偏壓大 → 空乏區呈<tspan font-weight="700" fill="#b45309">上厚下薄楔形</tspan></text>
-
-      <!-- Right Card: Output Characteristic Family -->
+      ${junctionScene({vgs,vds,id,top:1-revTop/4,bottom:1-revBot/4,pinch:isPinched})}
+<!-- Right Card: Output Characteristic Family -->
       <rect x="480" y="16" width="422" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
       <text x="691" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#3a1a5c">輸出特性曲線族 ID − VDS</text>
 
@@ -1200,51 +1331,8 @@ button,select,input{touch-action:manipulation}
 
     return `<svg viewBox="0 0 920 550" aria-label="D-MOSFET橫截面雙向控制動畫">
       ${svgDefs()}
-      <!-- Left Physical Cross-Section -->
-      <rect x="18" y="16" width="468" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
-      <text x="252" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#3a1a5c">N 通道 D-MOSFET 橫截面（天生有實體通道）</text>
-
-      <!-- Gate Electrode & Charges -->
-      <rect x="148" y="106" width="208" height="34" rx="6" fill="#334155"/>
-      <text x="252" y="128" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">金屬閘極 Gate (VGS = ${vgs >= 0 ? '+' : ''}${vgs.toFixed(1)}V)</text>
-
-      <!-- SiO2 Glass Insulator -->
-      <rect x="132" y="140" width="240" height="32" rx="3" fill="url(#sio2Grad)" stroke="#ca8a04" stroke-width="2"/>
-      <text x="252" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">SiO₂ 二氧化矽玻璃絕緣層 (IG ≈ 0 不漏電！)</text>
-
-      <!-- P-Substrate -->
-      <rect x="44" y="172" width="416" height="264" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
-      <text x="252" y="416" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991b1b">P 型矽基底 (P-Substrate，與源極 S 短接接地)</text>
-
-      <!-- Pre-implanted N-Channel (Dynamic Thickness!) -->
-      <rect x="138" y="173" width="228" height="38" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="4 3"/>
-      ${chThick > 0 ? `<rect x="138" y="173" width="228" height="${chThick}" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>` : ''}
-
-      <!-- Electric Field Arrows across Glass -->
-      ${Math.abs(vgs) > 0.15 ? [175, 225, 275, 325].map(ex =>
-        vgs > 0
-          ? `<text x="${ex}" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">＋</text>
-             <line x1="${ex}" y1="143" x2="${ex}" y2="195" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>`
-          : `<text x="${ex}" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">－</text>
-             <line x1="${ex}" y1="176" x2="${ex}" y2="225" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlue)"/>`
-      ).join("") : ''}
-
-      <!-- N+ Source & Drain Regions -->
-      <rect x="64" y="172" width="76" height="122" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.4"/>
-      <text x="102" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">N+ 源極<tspan x="102" dy="18">S (0V)</tspan></text>
-      <rect x="364" y="172" width="76" height="122" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.4"/>
-      <text x="402" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">N+ 汲極<tspan x="402" dy="18">D (+VDD)</tspan></text>
-
-      <!-- Dynamic Horizontal Electrons -->
-      <g id="dynAnimLayer" data-unit="u4" data-id="${id.toFixed(3)}" data-thick="${chThick}"></g>
-
-      <rect x="44" y="454" width="416" height="62" rx="9" fill="#faf7fe" stroke="#e0d0f0"/>
-      <text x="252" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a5c">
-        ${vgs > 0.05 ? '✨ 正偏增強：正電場隔著玻璃吸來更多電子，通道變厚 ID > IDSS！' : (vgs < -0.05 ? '🔻 負偏空乏：負電場隔著玻璃把通道電子往下趕走，通道變瘦！' : '⚖️ VGS = 0V：預先植入的實體 N 通道自然導通 IDSS = 6 mA')}
-      </text>
-      <text x="252" y="501" text-anchor="middle" font-size="12" fill="#475569">比喻：就像隔著玻璃桌面用磁鐵吸／推鐵粉，完全不怕順偏漏電！</text>
-
-      <!-- Right Dual-Quadrant Transfer Curve -->
+      ${mosScene({depletion:true,vgs,id,thickness:chThick})}
+<!-- Right Dual-Quadrant Transfer Curve -->
       <rect x="502" y="16" width="400" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
       <text x="702" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#3a1a5c">橫跨二、一象限的轉移曲線</text>
 
@@ -1284,13 +1372,13 @@ button,select,input{touch-action:manipulation}
     const ledAlpha = Math.min(1, id / 6.0);
 
     if (vgs < 0.15) {
-      setBanner("warn", `常閉待機狀態（<strong>VGS = 0.0 V</strong>）：天生無通道，P 基底擋在源極與汲極中間，<strong>ID = 0.00 mA</strong>（完全零耗電，外部 LED 熄滅）`);
+      setBanner("warn", `常閉待機狀態（<strong>VGS = 0.0 V</strong>）：天生無通道，P 基底擋在源極與汲極中間，<strong>ID = 0.00 mA</strong>（理想模型，外部 LED 熄滅）`);
       setPill("warn", "● 常閉斷路 · ID = 0 mA");
     } else if (!isOn) {
       setBanner("warn", `排空電洞期（<strong>VGS = +${vgs.toFixed(1)} V &lt; VT = +2.0 V</strong>）：正電場把電洞 h⁺ 往下推開形成空乏層，但電子橋樑尚未連通，<strong>ID = 0.00 mA</strong>`);
       setPill("warn", `⏳ 尚未達臨界電壓 VT (+2V) · ID = 0`);
     } else {
-      setBanner("ok", `🎉 <strong>強反轉層造橋成功！</strong>（<strong>VGS = +${vgs.toFixed(1)} V ≧ VT</strong>）：左右 N+ 電子大軍湧入玻璃下方形成 N 型橋樑，<strong>ID = ${id.toFixed(2)} mA</strong> 點亮外部 LED！`);
+      setBanner("ok", `🎉 <strong>反轉通道的臨界與導通</strong>（<strong>VGS = +${vgs.toFixed(1)} V ≧ VT</strong>）：表面開始反轉，模型電流 <strong>ID = ${id.toFixed(2)} mA</strong>。${id > 0.001 ? "負載亮度隨導通增加。" : "臨界點的理想平方模型電流為零。"}`);
       setPill("ok", `★ 反轉層導通 · ID = ${id.toFixed(2)} mA`);
     }
 
@@ -1310,71 +1398,8 @@ button,select,input{touch-action:manipulation}
 
     return `<svg viewBox="0 0 920 550" aria-label="E-MOSFET反轉層造橋與LED開關動畫">
       ${svgDefs()}
-      <rect x="18" y="16" width="474" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
-      <text x="255" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#3a1a5c">N 通道 E-MOSFET「無中生有」造橋 ＋ LED 負載</text>
-
-      <!-- External +5V & Red LED Load connected to Drain D! -->
-      <text x="414" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">+VDD (5V~12V)</text>
-      <line x1="414" y1="73" x2="414" y2="96" stroke="#dc2626" stroke-width="2.6"/>
-      ${isOn ? `<circle cx="414" cy="112" r="${16 + 12 * ledAlpha}" fill="url(#ledGlowRed)"/>` : ''}
-      <polygon points="402,96 426,96 414,120" fill="${isOn ? '#ef4444' : '#cbd5e1'}" stroke="#334155" stroke-width="1.8"/>
-      <line x1="401" y1="121" x2="427" y2="121" stroke="#334155" stroke-width="2.4"/>
-      <line x1="414" y1="121" x2="414" y2="174" stroke="${isOn ? '#dc2626' : '#94a3b8'}" stroke-width="2.6"/>
-      <text x="442" y="113" font-size="11.5" font-weight="700" fill="${isOn ? '#dc2626' : '#64748b'}">${isOn ? 'LED 亮!' : 'LED 滅'}</text>
-
-      <!-- Gate & SiO2 -->
-      <rect x="142" y="108" width="196" height="32" rx="6" fill="#334155"/>
-      <text x="240" y="129" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">閘極 Gate (+${vgs.toFixed(1)}V)</text>
-      <rect x="128" y="140" width="224" height="32" rx="3" fill="url(#sio2Grad)" stroke="#ca8a04" stroke-width="2"/>
-      <text x="240" y="161" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">SiO₂ 玻璃絕緣層 (IG ≈ 0)</text>
-
-      <!-- P-Substrate -->
-      <rect x="40" y="172" width="424" height="256" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
-      <text x="245" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">P 型矽基底 (原本表面充滿電洞 h⁺，無通道！)</text>
-
-      <!-- Depletion Zone under Gate -->
-      ${depH > 2 ? `<rect x="132" y="173" width="216" height="${depH}" fill="#fef9c3" opacity="0.82"/>` : ''}
-
-      <!-- Induced N-Type Inversion Layer Bridge when VGS >= VT! -->
-      ${isOn ? `
-        <rect x="130" y="173" width="220" height="${invH}" fill="#7dd3fc" stroke="#0284c7" stroke-width="2.5"/>
-        <text x="240" y="${173 + invH + 15}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0369a1">▲ 感應 N 型反轉層橋樑 (兩側 N+ 電子湧入)</text>
-      ` : ''}
-
-      <!-- Repelled Pink Holes h+ -->
-      ${[156, 198, 240, 282, 324].map(hx => `
-        <circle cx="${hx}" cy="${202 + holeShift}" r="7.5" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
-        <text x="${hx}" y="${206 + holeShift}" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">+</text>
-      `).join("")}
-
-      <!-- N+ Source & Drain -->
-      <rect x="56" y="172" width="76" height="118" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.4"/>
-      <text x="94" y="228" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">N+ 源極<tspan x="94" dy="18">S (GND)</tspan></text>
-      <rect x="348" y="172" width="76" height="118" rx="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.4"/>
-      <text x="386" y="228" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">N+ 汲極<tspan x="386" dy="18">D</tspan></text>
-
-      <!-- Dynamic Electrons Layer -->
-      <g id="dynAnimLayer" data-unit="u5" data-id="${id.toFixed(3)}" data-inv="${invH}"></g>
-
-      ${state.u5Pinout ? `
-        <rect x="42" y="302" width="420" height="122" rx="9" fill="#1e293b" opacity="0.96"/>
-        <text x="252" y="325" text-anchor="middle" font-size="13" font-weight="700" fill="#fde047">📦 實習課主角 BS170 (TO-92) 腳位與接線防呆</text>
-        <path d="M95,345 L155,345 A32,24 0 0,1 95,345 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2"/>
-        <text x="125" y="340" text-anchor="middle" font-size="10.5" fill="#fff">平面朝自己</text>
-        <text x="98" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="#93c5fd">1:D</text>
-        <text x="125" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">2:G</text>
-        <text x="152" y="388" text-anchor="middle" font-size="12" font-weight="700" fill="#86efac">3:S</text>
-        <text x="182" y="356" font-size="12" fill="#f8fafc">• 平面朝向自己左至右：<tspan font-weight="700" fill="#fde047">D (汲) - G (閘) - S (源)</tspan></text>
-        <text x="182" y="380" font-size="12" fill="#f8fafc">• 閘極 G 對 GND 務必接 <tspan font-weight="700" fill="#86efac">100kΩ~1MΩ 下拉電阻</tspan></text>
-        <text x="182" y="404" font-size="11.5" fill="#fca5a5">  避免閘極浮接（Floating）像天線亂吸雜訊誤亮！</text>
-      ` : `
-        <rect x="40" y="444" width="424" height="72" rx="9" fill="#faf7fe" stroke="#e0d0f0"/>
-        <text x="252" y="468" text-anchor="middle" font-size="13" font-weight="700" fill="#3a1a5c">為什麼叫「反轉層（Inversion Layer）」？</text>
-        <text x="252" y="491" text-anchor="middle" font-size="12" fill="#475569">玻璃正下方原本是 P 型，被強正電場吸滿電子後「反轉成 N 型表面」！</text>
-        <text x="252" y="509" text-anchor="middle" font-size="11.5" fill="#0369a1">（電子來源：左右兩側重摻雜 N+ 源極與汲極支援的電子大軍）</text>
-      `}
-
-      <!-- Right E-MOS Transfer Curve -->
+      ${mosScene({depletion:false,vgs,id,thickness:invH,pinout:state.u5Pinout})}
+<!-- Right E-MOS Transfer Curve -->
       <rect x="506" y="16" width="396" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
       <text x="704" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#3a1a5c">E-MOSFET 轉移特性曲線</text>
       <text x="704" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c2410c">ID = K × (VGS − VT)²  (當 VGS ≧ VT)</text>
@@ -1432,7 +1457,7 @@ button,select,input{touch-action:manipulation}
         <!-- Quadrant Backgrounds -->
         <rect x="85" y="80" width="${ox - 85}" height="${oy - 80}" fill="#f8fafc"/>
         <rect x="${ox}" y="80" width="420" height="${oy - 80}" fill="#fdfcff"/>
-        <line x1="75" y1="${oy}" x2="855" y2="${oy}" stroke="#334155" stroke-width="2.6"/>
+        ${plotGrid(85,80,765,oy-80,sX,2*sY,ox)}<line x1="75" y1="${oy}" x2="855" y2="${oy}" stroke="#334155" stroke-width="2.6"/>
         <line x1="${ox}" y1="${oy + 10}" x2="${ox}" y2="75" stroke="#334155" stroke-width="2.6"/>
         <text x="${ox}" y="66" text-anchor="middle" font-size="13.5" font-weight="700">ID (mA)</text>
         <text x="868" y="${oy + 5}" font-size="13" font-weight="700">VGS (V)</text>
@@ -1564,7 +1589,7 @@ button,select,input{touch-action:manipulation}
       <rect x="18" y="16" width="424" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
       <text x="230" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#3a1a5c">左圖：轉移曲線 ID − VGS（含 gm 切線斜率）</text>
 
-      <line x1="55" y1="${oy}" x2="412" y2="${oy}" stroke="#334155" stroke-width="2.3"/>
+      ${plotGrid(56,89,355,oy-89,lSx,2*sY,lOx)}<line x1="55" y1="${oy}" x2="412" y2="${oy}" stroke="#334155" stroke-width="2.3"/>
       <line x1="${lOx}" y1="${oy + 8}" x2="${lOx}" y2="85" stroke="#334155" stroke-width="2.3"/>
       <text x="${lOx}" y="76" text-anchor="middle" font-size="12" font-weight="700">ID(mA)</text>
       <polyline points="${tPts.join(' ')}" fill="none" stroke="#1d6fa5" stroke-width="3.8"/>
@@ -1580,7 +1605,7 @@ button,select,input{touch-action:manipulation}
       <rect x="458" y="16" width="444" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
       <text x="680" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#3a1a5c">右圖：輸出特性曲線族 ID − VDS</text>
 
-      <line x1="${rOx}" y1="${oy}" x2="862" y2="${oy}" stroke="#334155" stroke-width="2.3"/>
+      ${plotGrid(rOx,89,355,oy-89,rSx,2*sY)}<line x1="${rOx}" y1="${oy}" x2="862" y2="${oy}" stroke="#334155" stroke-width="2.3"/>
       <line x1="${rOx}" y1="${oy + 8}" x2="${rOx}" y2="85" stroke="#334155" stroke-width="2.3"/>
       <text x="${rOx}" y="76" text-anchor="middle" font-size="12" font-weight="700">ID(mA)</text>
       ${[0,2,4,6,8,10].map(v => `<text x="${rOx + v*rSx}" y="${oy + 20}" text-anchor="middle" font-size="11" fill="#475569">${v}V</text>`).join("")}
@@ -1618,7 +1643,7 @@ button,select,input{touch-action:manipulation}
       const vdsSat = 2.0;
       const idReal = vds < vdsSat ? (2 * 2 * vds - vds * vds) * (1 + lam * vds) : idBase * (1 + lam * vds);
       const ro = lam > 0.001 ? (1 / (lam * idBase)).toFixed(1) + " kΩ" : "∞ (理想無限大)";
-      const deltaL = vds > vdsSat ? Math.min(72, Math.round((vds - vdsSat) * (180 * lam + 2.2))) : 0;
+      const deltaL = lam > 0 && vds > vdsSat ? Math.min(72, Math.round((vds - vdsSat) * (180 * lam + 2.2))) : 0;
 
       setBanner("ok", `🔬 <strong>通道長度調變效應（λ = ${lam.toFixed(2)} V⁻¹）</strong>：VDS=${vds.toFixed(1)}V 使夾止點左退 ΔL，飽和電流微翹至 <strong>ID = ${idReal.toFixed(2)} mA</strong> ｜ 輸出電阻 <strong>ro = ${ro}</strong> ｜ Early 交點 <strong>VA = ${va}</strong>`);
       setPill("ok", `🔬 有效通道縮短 L' = L − ΔL`);
@@ -1644,9 +1669,9 @@ button,select,input{touch-action:manipulation}
         <rect x="18" y="16" width="884" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
         <text x="460" y="45" text-anchor="middle" font-size="16.5" font-weight="700" fill="#3a1a5c">進階①：為什麼真實 MOSFET 飽和區曲線會「微微上翹」？（通道長度調變 λ）</text>
 
-        <!-- Top Cross-Section showing ΔL retreat -->
+        <!-- Cross-section -->
         <rect x="55" y="64" width="810" height="148" rx="10" fill="#faf7fe" stroke="#e0d0f0"/>
-        <rect x="145" y="102" width="95" height="72" rx="7" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+        ${rect(145,102,510,73,"url(#artP)",5)}<rect x="145" y="102" width="95" height="72" rx="7" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
         <text x="192" y="143" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">N+ 源極 S</text>
         <rect x="560" y="102" width="95" height="72" rx="7" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
         <text x="607" y="143" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">N+ 汲極 D</text>
@@ -1677,7 +1702,7 @@ button,select,input{touch-action:manipulation}
     if (tab === "bodydiode") {
       const pluggedRev = state.u7Reversed;
       const vgs = state.u7Vgs;
-      const chOn = vgs >= 2.0;
+      const chOn = vgs > 2.0;
       const ledOn = pluggedRev || chOn;
 
       if (pluggedRev) {
@@ -1693,60 +1718,8 @@ button,select,input{touch-action:manipulation}
         <rect x="18" y="16" width="884" height="518" rx="14" fill="#ffffff" stroke="#e0d0f0" stroke-width="2"/>
         <text x="460" y="45" text-anchor="middle" font-size="16.5" font-weight="700" fill="#3a1a5c">模擬實驗②：為什麼把三腳 MOSFET (BS170) 的 D、S 腳插反，LED 會永遠關不掉？</text>
 
-        <!-- Cross Section & Internal Body Diode -->
-        <rect x="52" y="88" width="490" height="390" rx="12" fill="#faf7fe" stroke="#e0d0f0" stroke-width="1.8"/>
-        <text x="297" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#3a1a5c">單體 MOSFET 內部結構真相（P 基底直接與 S 短接！）</text>
-
-        <!-- Metal Tie across S and P+ Body -->
-        <rect x="92" y="170" width="166" height="28" rx="5" fill="#334155"/>
-        <text x="175" y="189" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">源極 S 金屬跨接 P 基底</text>
-
-        <!-- Gate & SiO2 -->
-        <rect x="272" y="156" width="126" height="24" rx="4" fill="#475569"/>
-        <text x="335" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">G (VGS=${vgs.toFixed(1)}V)</text>
-        <rect x="262" y="180" width="146" height="18" fill="url(#sio2Grad)" stroke="#ca8a04"/>
-
-        <!-- P-Body -->
-        <rect x="82" y="198" width="430" height="210" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
-        <rect x="96" y="198" width="70" height="86" fill="#f87171" stroke="#b91c1c" stroke-width="2"/>
-        <text x="131" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">P+ 基底</text>
-        <rect x="166" y="198" width="92" height="86" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
-        <text x="212" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">N+ (源極S)</text>
-        <rect x="404" y="198" width="92" height="86" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
-        <text x="450" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">N+ (汲極D)</text>
-
-        ${chOn ? `<rect x="258" y="199" width="146" height="20" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>` : ''}
-
-        <!-- Big Parasitic Body Diode Symbol Inside P-Body -->
-        <polyline points="175,284 175,346 450,346 450,284" fill="none" stroke="${pluggedRev ? '#dc2626' : '#64748b'}" stroke-width="${pluggedRev ? 4 : 2.5}"/>
-        <polygon points="295,328 295,364 332,346" fill="${pluggedRev ? '#ef4444' : '#cbd5e1'}" stroke="#991b1b" stroke-width="2"/>
-        <line x1="333" y1="326" x2="333" y2="366" stroke="#991b1b" stroke-width="3.2"/>
-        <text x="314" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="${pluggedRev ? '#dc2626' : '#475569'}">
-          寄生體二極體 Body Diode (S → D)：${pluggedRev ? '🔥 順偏 0.7V 狂通中！' : '逆偏截止 (不影響控制)'}
-        </text>
-
-        <!-- Right Circuit Test Bench -->
-        <rect x="564" y="88" width="312" height="390" rx="12" fill="${pluggedRev ? '#fff5f5' : '#faf7fe'}" stroke="${pluggedRev ? '#fca5a5' : '#e0d0f0'}" stroke-width="2"/>
-        <text x="720" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">麵包板 +5V LED 開關測試台</text>
-        <text x="720" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">+5V 電源 ──▶ 1kΩ ──▶ 紅光 LED</text>
-
-        ${ledOn ? `<circle cx="720" cy="212" r="34" fill="url(#ledGlowRed)"/>` : ''}
-        <circle cx="720" cy="212" r="20" fill="${ledOn ? '#ef4444' : '#cbd5e1'}" stroke="#334155" stroke-width="2.5"/>
-        <text x="720" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${ledOn ? '亮 ON' : '滅 OFF'}</text>
-
-        <rect x="576" y="268" width="288" height="106" rx="9" fill="#fff" stroke="#94a3b8" stroke-width="1.8"/>
-        <text x="720" y="295" text-anchor="middle" font-size="12.5" font-weight="700" fill="${pluggedRev ? '#dc2626' : '#15803d'}">
-          ${pluggedRev ? '❌ 插反了！(S 接 LED 高電位、D 接地)' : '✅ 正確接法 (D 接 LED 高電位、S 接地)'}
-        </text>
-        <text x="720" y="322" text-anchor="middle" font-size="12" fill="#334155">閘極電壓 VGS = ${vgs.toFixed(1)} V (${chOn ? '通道導通' : '通道關閉'})</text>
-        <text x="720" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="${pluggedRev ? '#b91c1c' : '#0f766e'}">
-          ${pluggedRev ? '電流走體二極體捷徑，VGS=0V 也關不掉！' : (chOn ? '電流正常經反轉層通道入地！' : '通道與體二極體雙雙截止，完全省電！')}
-        </text>
-
-        <text x="720" y="418" text-anchor="middle" font-size="12" fill="#475569">💡 進階應用：馬達 H 橋驅動器反而利用</text>
-        <text x="720" y="438" text-anchor="middle" font-size="12" fill="#475569">這顆體二極體當作「續流保護二極體」喔！</text>
-        <g id="dynAnimLayer" data-unit="u7_bd" data-on="${ledOn ? 1 : 0}" data-rev="${pluggedRev ? 1 : 0}"></g>
-      </svg>`;
+        ${bodyDiodeScene(pluggedRev,chOn,ledOn,vgs)}
+</svg>`;
     }
 
     // Tab 3: ESD Static Breakdown Lab
@@ -1756,7 +1729,7 @@ button,select,input{touch-action:manipulation}
       setBanner("err", `⚡💥 <strong>啪！3000V 毛衣靜電劈穿 SiO₂ 玻璃絕緣層！</strong> 因為 IG ≈ 0 電荷無處宣洩，數奈米玻璃層發生<strong>永久性介電崩潰短路</strong>，這顆 MOSFET 已經報廢了！（請按下方「🔧 更換新 MOSFET」）`);
       setPill("fault", "💥 SiO₂ 玻璃擊穿報廢！");
     } else if (zener) {
-      setBanner("ok", `🛡️ <strong>已開啟閘極齊納二極體（Zener）ESD 防護</strong>：即使手指帶 3000V 靜電觸碰，齊納二極體立即在 ±15V 崩潰導通把靜電安全洩放入地，完美保護玻璃層！`);
+      setBanner("ok", `🛡️ <strong>已開啟閘極齊納二極體（Zener）ESD 防護</strong>：即使手指帶 3000V 靜電觸碰，齊納二極體立即在 ±15V 崩潰導通把靜電安全洩放入地，本模型中的氧化層受到保護！`);
       setPill("ok", "🛡️ 齊納保護開啟 · 防靜電安全");
     } else {
       setBanner("warn", `⚠️ <strong>無防護裸晶狀態</strong>：MOSFET 的 SiO₂ 玻璃層耐壓僅約 <strong>±20V</strong>，試著點擊下方「⚡ 手指帶 3000V 靜電觸碰閘極」看看後果！`);
@@ -1771,11 +1744,9 @@ button,select,input{touch-action:manipulation}
       <!-- Finger + Spark + Gate Oxide Zoom-in -->
       <rect x="58" y="82" width="804" height="412" rx="12" fill="${blown ? '#fff1f2' : '#faf7fe'}" stroke="${blown ? '#f43f5e' : '#e0d0f0'}" stroke-width="2"/>
 
-      <!-- Static Finger -->
-      <rect x="92" y="168" width="168" height="58" rx="28" fill="#fed7aa" stroke="#c2410c" stroke-width="2.2"/>
-      <text x="176" y="195" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c2d12">👉 毛衣靜電手指</text>
-      <text x="176" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">(瞬間高達 3,000 V！)</text>
-      <line x1="260" y1="197" x2="385" y2="197" stroke="#334155" stroke-width="3.2"/>
+      <!-- ESD contact -->
+      <path d="M90 165Q126 156 150 162L230 173Q260 178 260 196Q259 212 240 214L155 213Q125 221 90 212Z" fill="url(#artP)" stroke="#ac796b" stroke-width="2"/><path d="M227 177q23 0 25 12q-9 6 -26 -1Z" fill="#f1d4c7"/><path d="M151 173q7 17 1 24m7 -22q4 10 1 17" fill="none" stroke="#b58776"/>${label(171,153,"帶電手指",14,art.ink,"middle")}
+<line x1="260" y1="197" x2="385" y2="197" stroke="#334155" stroke-width="3.2"/>
 
       <!-- Optional Bidirectional Zener Protection Clamp -->
       ${zener ? `
@@ -1795,7 +1766,7 @@ button,select,input{touch-action:manipulation}
       <!-- Ultra-thin SiO2 Glass -->
       <rect x="370" y="214" width="280" height="38" rx="3" fill="${blown ? '#475569' : 'url(#sio2Grad)'}" stroke="${blown ? '#dc2626' : '#ca8a04'}" stroke-width="2.5"/>
       <text x="510" y="238" text-anchor="middle" font-size="12.5" font-weight="700" fill="${blown ? '#fca5a5' : '#854d0e'}">
-        ${blown ? '💥 玻璃層已被閃電燒穿碳化短路 (IG 狂漏！)' : '超薄 SiO₂ 玻璃層（厚度僅數十奈米 · 耐壓 ±20V）'}
+        ${blown ? '💥 氧化層受損，閘極漏電增加' : '閘極氧化層（耐壓依元件規格）'}
       </text>
 
       <rect x="350" y="252" width="320" height="155" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
@@ -1823,6 +1794,11 @@ button,select,input{touch-action:manipulation}
   // =========================================================
   // UNIT 8: Comparison Table, Student Q&A & 8-Question Quiz
   // =========================================================
+  function reviewSymbol(fam,n){
+    const scope='review-'+fam+'-';
+    const drawing=(svgDefs()+drawSymbolSVG(74,67,.84,fam,n,false,false)).replace(/id="([^"]+)"/g,'id="'+scope+'$1"').replace(/url\(#([^)]*)\)/g,'url(#'+scope+'$1)');
+    return '<svg class="review-symbol" viewBox="0 0 150 132" aria-hidden="true">'+drawing+'</svg>';
+  }
   function renderUnit8() {
     const sub = state.u8Sub; // "table" | "qa" | "quiz"
     if (sub === "table") {
@@ -1835,9 +1811,9 @@ button,select,input{touch-action:manipulation}
           <thead>
             <tr>
               <th>比較項目</th>
-              <th>${n ? 'N' : 'P'} 通道 JFET</th>
-              <th>${n ? 'N' : 'P'} 通道 D-MOSFET</th>
-              <th>${n ? 'N' : 'P'} 通道 E-MOSFET</th>
+              <th>${reviewSymbol("jfet",n)}${n ? "N" : "P"} 通道 JFET</th>
+              <th>${reviewSymbol("dmos",n)}${n ? "N" : "P"} 通道 D-MOSFET</th>
+              <th>${reviewSymbol("emos",n)}${n ? "N" : "P"} 通道 E-MOSFET</th>
             </tr>
           </thead>
           <tbody>
@@ -1917,37 +1893,20 @@ button,select,input{touch-action:manipulation}
     setBanner("ok", `🎬 <strong>Full HD 全語音動畫教學劇場</strong>：內建 5 分 11 秒繁體中文語音旁白＋動態字幕影片，可點下方按鈕直接跳轉七大章節！`);
     setPill("ok", "🎬 1080p 語音動畫劇場");
 
-    const diagFiles = [
-      ["01_FET家族樹與電路符號總覽.png", "圖卡01：家族樹與六大符號"],
-      ["02_JFET空乏區與夾止物理機制.png", "圖卡02：JFET 空乏區與夾止"],
-      ["03_DMOS與EMOS橫截面工作原理.png", "圖卡03：D-MOS 與 E-MOS 截面"],
-      ["04_轉移曲線與輸出特性曲線對照.png", "圖卡04：雙特性曲線與公式"],
-      ["05_進階效應_通道調變與寄生體二極體.png", "圖卡05：通道調變與體二極體"],
-      ["06_FET三隻腳實習量測與基底連接影響.png", "圖卡06：三隻腳量測與基底連接"]
+    const gallery=[
+      ['FET 家族與閘極結構','01_FET家族樹與電路符號總覽.png'],
+      ['JFET 空乏區與夾止','02_JFET空乏區與夾止物理機制.png'],
+      ['預建通道與反轉層','03_DMOS與EMOS橫截面工作原理.png'],
+      ['轉移曲線與工作點','04_轉移曲線與輸出特性曲線對照.png'],
+      ['通道調變與體二極體','05_進階效應_通道調變與寄生體二極體.png'],
+      ['接腳量測與判讀','06_FET三隻腳實習量測與基底連接影響.png']
     ];
+    return `<div class="stage-scroll video-library"><video id="lessonVideo" controls playsinline preload="metadata" src="./FET_JFET_MOSFET_原理動畫影片.mp4"></video>
+      <p id="videoFallbackMsg" hidden>請確認原理動畫影片與教材放在同一個資料夾。</p>
+      <h3>原理圖卡</h3><div class="guide-gallery">${gallery.map(([title,original],i)=>`<article><a class="guide-cover" href="./diagrams/guide-${i+1}.svg" target="_blank" rel="noopener"><img src="./diagrams/guide-${i+1}.svg" alt=""><strong>${title}</strong></a><a class="legacy-diagram" href="./diagrams/${original}" target="_blank" rel="noopener">查看原始詳圖 ↗</a></article>`).join('')}</div></div>`;
 
-    return `<div class="stage-scroll" style="padding:12px"><div class="asset-notice">舊版影片與圖卡未重製；腳位與量測限制請以 V2 單元 8 解說為準。</div>
-      <div style="background:#2a1445;border-radius:12px;padding:10px;box-shadow:0 4px 16px rgba(0,0,0,.14)">
-        <video id="lessonVideo" controls preload="metadata" style="width:100%;max-height:390px;border-radius:8px;display:block;background:#000" src="./FET_JFET_MOSFET_原理動畫影片.mp4">
-          您的瀏覽器不支援 HTML5 影片播放。
-        </video>
-        <div id="videoFallbackMsg" hidden style="color:#fde047;padding:12px;font-size:13px;text-align:center">
-          ⚠️ 找不到同目錄下的 <code>FET_JFET_MOSFET_原理動畫影片.mp4</code>。搬移教材時請將整個 <code>FET_JFET_MOSFET_教學動畫</code> 資料夾一併複製（前 9 個互動單元無須影片檔即可獨立運作）。
-        </div>
-      </div>
-      <div style="margin-top:14px">
-        <div style="font-size:13px;font-weight:700;color:#3a1a5c;margin-bottom:8px">🖼️ 附屬高解析教學圖卡快速檢視（點擊可於新分頁開啟原始大圖投影）：</div>
-        <div class="gallery-grid">
-          ${diagFiles.map(([fn, cap]) => `
-            <a href="./diagrams/${fn}" target="_blank" style="text-decoration:none;background:#fff;border:1px solid #e0d0f0;border-radius:8px;padding:6px;display:block;color:#333333;font-size:11.5px;font-weight:600;text-align:center">
-              <img src="./diagrams/${fn}" alt="${cap}" style="width:100%;height:68px;object-fit:cover;border-radius:4px;margin-bottom:4px" onerror="this.style.display='none'">
-              <div>${cap}</div>
-            </a>
-          `).join("")}
-        </div>
-      </div>
-    </div>`;
   }
+
 
   // =========================================================
   // Controls & Preset Bar Builder per Unit
@@ -2071,6 +2030,7 @@ button,select,input{touch-action:manipulation}
   // =========================================================
   // 60fps Carrier Particle Animator (Zero Slider Interruption!)
   // =========================================================
+  let movingDots=[];
   let animPhase = 0;
   let lastTs = performance.now();
 
@@ -2081,128 +2041,12 @@ button,select,input{touch-action:manipulation}
       animPhase = (animPhase + dt * state.speed) % 1000;
     }
 
-    const layer = document.getElementById("dynAnimLayer");
-    if (layer) {
-      const mode = pages[state.pageIndex].mode;
-      if (mode === "u1_intro") {
-        // Animate IB particles (top) & majority carriers (bottom)
-        let html = "";
-        for (let i = 0; i < 4; i++) {
-          const bx = 86 + ((animPhase * 95 + i * 36) % 138);
-          html += `<circle cx="${bx.toFixed(1)}" cy="172" r="4.5" fill="#f59e0b"/>`;
-          const cy1 = 112 + ((animPhase * 110 + i * 32) % 120);
-          html += `<circle cx="262" cy="${cy1.toFixed(1)}" r="5" fill="#dc2626"/>`;
-        }
-        for (let i = 0; i < 5; i++) {
-          const fy = 468 - ((animPhase * 115 + i * 27) % 130);
-          html += `<circle cx="220" cy="${fy.toFixed(1)}" r="5.5" fill="${state.u1NChan ? '#1d6fa5' : '#c96a1b'}" stroke="#fff" stroke-width="1.2"/>`;
-        }
-        layer.innerHTML = html;
-      } else if (mode === "u2_jfet") {
-        const id = parseFloat(layer.dataset.id || "0");
-        const depW = parseFloat(layer.dataset.dep || "20");
-        const nChan = layer.dataset.nchan === "1";
-        const isLeak = layer.dataset.leak === "1";
-        let html = "";
-        if (id > 0.08) {
-          const spd = 45 + id * 14;
-          const freeHalf = Math.max(5, 110 - depW);
-          const count = Math.max(3, Math.min(12, Math.round(2 + id * 1.1)));
-          const showCarrier = state.flowMode === "carrier" || state.flowMode === "both";
-          const showConv = state.flowMode === "conv" || state.flowMode === "both";
-
-          if (showCarrier) {
-            for (let i = 0; i < count; i++) {
-              // Majority carriers ALWAYS originate from Source S (bottom y=452) and move to Drain D (top y=102)!
-              const y = 452 - ((animPhase * spd + i * (350 / count)) % 350);
-              const lane = ((i % 3) - 1) * freeHalf * 0.42 - (state.flowMode === "both" ? 8 : 0);
-              const x = 260 + lane;
-              html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${nChan ? '#1d6fa5' : '#ea580c'}" stroke="#fff" stroke-width="1.4"/>`;
-            }
-          }
-          if (showConv) {
-            for (let i = 0; i < Math.max(3, Math.round(count * 0.75)); i++) {
-              // For N-ch, conventional current ID is D -> S (downward); for P-ch, S -> D (upward)!
-              const prog = (animPhase * spd + i * (350 / Math.max(3, Math.round(count * 0.75)))) % 350;
-              const y = nChan ? (102 + prog) : (452 - prog);
-              const x = 260 + (state.flowMode === "both" ? 12 : 0);
-              html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#dc2626"/>`;
-            }
-          }
-        }
-        if (isLeak) {
-          for (let i = 0; i < 4; i++) {
-            const lx = 210 - ((animPhase * 90 + i * 28) % 110);
-            html += `<circle cx="${lx.toFixed(1)}" cy="278" r="5" fill="#dc2626"/>`;
-          }
-        }
-        layer.innerHTML = html;
-      } else if (mode === "u3_pinchoff") {
-        const id = parseFloat(layer.dataset.id || "0");
-        const pinched = layer.dataset.pinch === "1";
-        let html = "";
-        if (id > 0.08) {
-          const n = 9;
-          for (let i = 0; i < n; i++) {
-            let u = ((animPhase * (0.22 + 0.35 * (id / 8.0)) + i / n) % 1.0);
-            // Accelerate dramatically in top waterfall zone when pinched off!
-            if (pinched && u > 0.68) {
-              u = 0.68 + Math.pow((u - 0.68) / 0.32, 0.52) * 0.32;
-            }
-            const y = 450 - u * 348;
-            html += `<circle cx="242" cy="${y.toFixed(1)}" r="${pinched && u > 0.72 ? 5 : 6.2}" fill="#1d6fa5" stroke="#fff" stroke-width="1.4"/>`;
-          }
-        }
-        layer.innerHTML = html;
-      } else if (mode === "u4_dmos") {
-        const id = parseFloat(layer.dataset.id || "0");
-        const thick = parseFloat(layer.dataset.thick || "0");
-        let html = "";
-        if (id > 0.08 && thick > 3) {
-          const n = Math.min(14, Math.max(2, Math.round(id * 1.1)));
-          const spd = 45 + id * 10;
-          for (let i = 0; i < n; i++) {
-            const x = 132 + ((animPhase * spd + i * (238 / n)) % 238);
-            const y = 176 + Math.min(thick - 4, 6 + (i % 3) * Math.max(4, (thick - 12) / 2));
-            html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#0369a1" stroke="#fff" stroke-width="1.2"/>`;
-          }
-        }
-        layer.innerHTML = html;
-      } else if (mode === "u5_emos") {
-        const id = parseFloat(layer.dataset.id || "0");
-        const inv = parseFloat(layer.dataset.inv || "0");
-        let html = "";
-        if (id > 0.05 && inv > 4) {
-          const n = Math.min(12, Math.max(3, Math.round(2 + id * 1.1)));
-          const spd = 50 + id * 13;
-          for (let i = 0; i < n; i++) {
-            const x = 126 + ((animPhase * spd + i * (230 / n)) % 230);
-            const y = 173 + inv * 0.5;
-            html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>`;
-          }
-          // Conventional current down LED wire
-          for (let i = 0; i < 3; i++) {
-            const ly = 75 + ((animPhase * 75 + i * 33) % 96);
-            html += `<circle cx="414" cy="${ly.toFixed(1)}" r="4.2" fill="#dc2626"/>`;
-          }
-        }
-        layer.innerHTML = html;
-      } else if (mode === "u7_adv" && layer.dataset.unit === "u7_bd") {
-        const on = layer.dataset.on === "1";
-        const rev = layer.dataset.rev === "1";
-        let html = "";
-        if (on) {
-          for (let i = 0; i < 6; i++) {
-            if (rev) {
-              const bx = 175 + ((animPhase * 120 + i * 46) % 275);
-              html += `<circle cx="${bx.toFixed(1)}" cy="346" r="5.5" fill="#dc2626" stroke="#fde047" stroke-width="1.2"/>`;
-            } else {
-              const cx = 258 + ((animPhase * 95 + i * 25) % 146);
-              html += `<circle cx="${cx.toFixed(1)}" cy="209" r="4.8" fill="#0284c7" stroke="#fff" stroke-width="1"/>`;
-            }
-          }
-        }
-        layer.innerHTML = html;
+    if (state.playing) {
+      for (const dot of movingDots) {
+        const [x,y,dx,dy,start,rate,sweep]=dot.motion;
+        const phase=(start+animPhase*rate)%1;
+        const t=sweep ? .83*phase+.17*Math.pow(phase,6) : phase;
+        dot.setAttribute('transform','translate('+(x+t*dx).toFixed(2)+' '+(y+t*dy).toFixed(2)+')');
       }
     }
     requestAnimationFrame(tick);
@@ -2219,8 +2063,8 @@ button,select,input{touch-action:manipulation}
     return `<div class="stage-scroll principle-page">
       <h2>量測前，先看電流能走哪條路</h2>
       <div class="principle-grid">
-        <article><h3>JFET：接面與通道</h3><svg viewBox="0 0 440 220" role="img" aria-label="JFET 閘極接面與源汲通道"><rect x="110" y="40" width="220" height="140" rx="10" fill="#bfdbfe" stroke="#1d6fa5"/><rect x="110" y="65" width="65" height="90" fill="#fecaca"/><path d="M45 110 H110 M220 40 V15 M220 180 V205" stroke="#333" stroke-width="4"/><text x="30" y="100">G</text><text x="235" y="25">D</text><text x="235" y="210">S</text><text x="120" y="115">閘極接面</text><text x="215" y="115">通道</text></svg><p>G 對 S、D 可呈同極性的 PN 接面特徵；S、D 之間有通道。以 Ω 檔交叉確認，簡單靜態量測通常不能可靠區分 D 與 S。</p></article>
-        <article><h3>MOSFET：絕緣與體二極體</h3><svg viewBox="0 0 440 220" role="img" aria-label="MOSFET 絕緣閘極與體二極體"><rect x="155" y="40" width="175" height="140" rx="10" fill="#f5f0fc" stroke="#5a2d82"/><path d="M45 110 H110 M110 65 V155 M135 65 V155 M240 40 V15 M240 180 V205" fill="none" stroke="#333" stroke-width="4"/><text x="30" y="100">G</text><text x="250" y="25">D</text><text x="250" y="210">S</text><text x="165" y="100">G 與通道絕緣</text><text x="165" y="135">N 型：二極體 S → D</text><text x="165" y="160">P 型：二極體 D → S</text></svg><p>先將 G-S 放電，再看體二極體的方向。N 型用正 VGS 充電，P 型用負 VGS 充電；充電後再比較 D-S 導通。</p></article>
+        <article><h3>JFET：接面與通道</h3>${principlePlate(false)}<p>G 對 S、D 可呈同極性的 PN 接面特徵；S、D 之間有通道。以 Ω 檔交叉確認，簡單靜態量測通常不能可靠區分 D 與 S。</p></article>
+        <article><h3>MOSFET：絕緣與體二極體</h3>${principlePlate(true)}<p>先將 G-S 放電，再看體二極體的方向。N 型用正 VGS 充電，P 型用負 VGS 充電；充電後再比較 D-S 導通。</p></article>
       </div>
       <div class="principle-summary"><b>判讀順序</b>　確認電表極性 → 六次正反量測 → 換檔交叉確認 → 查元件資料表。</div>
     </div>`;
@@ -2229,6 +2073,53 @@ button,select,input{touch-action:manipulation}
     document.getElementById('cameraControls').innerHTML = '';
     document.getElementById('presetBar').innerHTML = '<span>原理與實作分頁</span><a class="practice-link" href="./FET_接腳量測實作.html">開啟量測工作台 →</a>';
   }
+// The mobile reader can inspect either panel at the same scale.
+const narrowView=matchMedia('(max-width: 640px)');
+const paneSelector=document.querySelector('.pane-selector')||document.createElement('div');
+paneSelector.className='pane-selector';
+canvasStage.before(paneSelector);
+let lastPanePage=-1, mobileSide=0;
+function syncMobileView(){
+  const svg=canvasStage.querySelector(':scope > svg');
+  const i=state.pageIndex;
+  if(lastPanePage!==i){ mobileSide=0;lastPanePage=i; }
+  const advanced=i===6 && state.u7Tab==='bodydiode';
+  const split=narrowView.matches && (i<6||advanced) && !(i===5 && state.u6Dev==='pk') && svg;
+  paneSelector.hidden=!split;
+  if(!svg) return;
+  const ns='http://www.w3.org/2000/svg';
+  const framed=svg.querySelector('[data-mobile-content]');
+  if(!split){
+    svg.setAttribute('viewBox','0 0 920 550');
+    framed?.removeAttribute('clip-path');
+    return;
+  }
+  if(!framed){
+    const group=document.createElementNS(ns,'g');
+    group.setAttribute('data-mobile-content','');
+    group.append(...Array.from(svg.children));
+    const clip=document.createElementNS(ns,'clipPath');
+    clip.id='mobile-panel-area';
+    clip.append(document.createElementNS(ns,'rect'));
+    svg.append(clip,group);
+  }
+  const divider=[447,470,470,499,499,450,552][i];
+  const options=i===0?['控制方式','電路符號']:i===5?['轉移曲線','輸出曲線']:advanced?['元件剖面','負載電路']:['元件剖面','特性曲線'];
+  paneSelector.innerHTML=options.map((s,n)=>`<button type="button" data-side="${n}" aria-pressed="${n===mobileSide}">${s}</button>`).join('');
+  const x=mobileSide?divider:0,w=mobileSide?920-divider:divider,y=advanced?71:6,h=advanced?437:537;
+  svg.setAttribute('viewBox',[x,y,w,h].join(' '));
+  const clipRect=svg.querySelector('#mobile-panel-area rect');
+  for(const [attr,value] of Object.entries({x,y,width:w,height:h})) clipRect.setAttribute(attr,value);
+  svg.querySelector('[data-mobile-content]').setAttribute('clip-path','url(#mobile-panel-area)');
+}
+paneSelector.addEventListener('click',e=>{
+  if(!e.target.matches('[data-side]'))return;
+  mobileSide=Number(e.target.dataset.side);
+  syncMobileView();
+  paneSelector.children[mobileSide].focus();
+});
+narrowView.addEventListener('change',syncMobileView);
+
   function renderStageOnly() {
     const oldScroll = canvasStage.querySelector(".stage-scroll")?.scrollTop || 0;
     const mode = pages[state.pageIndex].mode;
@@ -2251,6 +2142,9 @@ button,select,input{touch-action:manipulation}
         });
       }
     }
+    movingDots=Array.from(canvasStage.querySelectorAll('[data-motion]'));
+    for(const dot of movingDots) dot.motion=dot.dataset.motion.split(',').map(Number);
+    syncMobileView();
     applyZoomTransform();
     const scrollPanel = canvasStage.querySelector(".stage-scroll");
     if (scrollPanel) scrollPanel.scrollTop = oldScroll;
@@ -2363,7 +2257,7 @@ button,select,input{touch-action:manipulation}
   presetBar.addEventListener("click", e => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    
+
     if (btn.dataset.u1fam) { state.u1Fam = btn.dataset.u1fam; renderFullUnit(); }
     else if (btn.dataset.u1ch) { state.u1NChan = btn.dataset.u1ch === "1"; renderFullUnit(); }
     else if (btn.dataset.u1xray) { state.u1Xray = !state.u1Xray; renderFullUnit(); }
@@ -2397,6 +2291,16 @@ button,select,input{touch-action:manipulation}
     else if (btn.dataset.u7zap) {
       if (!state.u7Zener) state.u7EsdBlown = true;
       renderFullUnit();
+      const esd=canvasStage.querySelector('svg');
+      if(esd && state.playing && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const pulse=document.createElementNS('http://www.w3.org/2000/svg','path');
+        const protectedGate=state.u7Zener && !state.u7EsdBlown;
+        pulse.setAttribute('d',protectedGate?'M257 197H329V391':'M257 197H506L493 208L520 227L496 256L518 285');
+        pulse.setAttribute('class',protectedGate?'esd-pulse protected':'esd-pulse');
+        pulse.setAttribute('pathLength','1');
+        esd.append(pulse);
+        pulse.addEventListener('animationend',()=>pulse.remove(),{once:true});
+      }
     }
     else if (btn.dataset.u7fix) { state.u7EsdBlown = false; renderFullUnit(); }
     else if (btn.dataset.u8sub) { state.u8Sub = btn.dataset.u8sub; renderFullUnit(); }
@@ -2414,7 +2318,7 @@ button,select,input{touch-action:manipulation}
   cameraControls.addEventListener("click", e => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    
+
     if (btn.dataset.flow) { state.flowMode = btn.dataset.flow; renderFullUnit(); }
     else if (btn.dataset.u5pin) { state.u5Pinout = !state.u5Pinout; renderFullUnit(); }
   });
@@ -2538,7 +2442,7 @@ button,select,input{touch-action:manipulation}
     const blob = new Blob(["<!doctype html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "FET_V2_課堂筆記.html";
+    a.download = "FET_V3_課堂筆記.html";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
