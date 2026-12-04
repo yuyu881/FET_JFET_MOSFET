@@ -18,7 +18,10 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
-header{padding:14px max(3vw,16px) 4px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;max-width:1500px;padding:14px max(3vw,16px) 4px}
+.lab-intro{flex:1 1 32rem}
+.lab-back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.lab-back:hover{border-color:var(--acc)}
 h1{font-size:clamp(22px,2.4vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0 0 4px;text-wrap:balance}
 header p{margin:0;color:var(--sub);font-size:14px}
 .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;padding:10px max(3vw,16px) 16px;max-width:1500px}
@@ -34,7 +37,7 @@ header p{margin:0;color:var(--sub);font-size:14px}
 .ctl #play{flex:1}
 .ctl button,.ctl select{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
 .ctl button:hover{border-color:var(--acc)}
-.ctl button:focus-visible,.ctl select:focus-visible,.chap button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl button:focus-visible,.ctl select:focus-visible,.chap button:focus-visible,.lab-back:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #play{background:var(--acc);color:#1b1d21;border-color:var(--acc);font-weight:700;min-width:96px}
 .chap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
 .chap button{font:inherit;font-size:12.5px;line-height:1.2;border:0;border-bottom:4px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px 6px 2px 2px;padding:6px 0 4px;min-height:40px;cursor:pointer;white-space:nowrap;overflow:hidden}
@@ -65,8 +68,11 @@ footer{padding:0 max(3vw,16px) 10px;color:var(--sub);font-size:12px;max-width:15
 </head>
 <body>
 <header>
-  <h1>用數位三用電表判斷 BS170 的接腳</h1>
-  <p>從插上麵包板、切檔位、六次紅黑量測，到判斷閘極、類型、通道與 D、S。可自動播放，也可以一步一步看。</p>
+  <div class="lab-intro">
+    <h1>用數位三用電表判斷 BS170 的接腳</h1>
+    <p>從插上麵包板、切檔位、六次紅黑量測，到判斷閘極、類型、通道與 D、S。可自動播放，也可以一步一步看。</p>
+  </div>
+  <a class="lab-back" href="./index.html">← 返回 FET 原理與互動實驗室</a>
 </header>
 <div class="wrap">
   <div class="stage">

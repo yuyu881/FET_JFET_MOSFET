@@ -183,6 +183,9 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:0;box
 .topbar .top-actions button:hover:not(:disabled){background:rgba(255,255,255,.26)}
 .topbar .top-actions button.active-toggle{background:#fff;color:var(--ymhs-purple-900);border-color:#fff}
 .topbar .top-actions button.primary{background:#fff;color:var(--ymhs-purple-900)}
+.topbar .measurement-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border-radius:8px;background:#fff;color:var(--ymhs-purple-900);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.topbar .measurement-link:hover{background:var(--ymhs-purple-100)}
+.topbar .measurement-link:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #3a1a5c}
 
 /* 側欄與卡片 */
 .sidebar{background:var(--ymhs-background);border-right:1px solid var(--ymhs-border)}
@@ -387,7 +390,9 @@ footer span{display:inline-block;margin:2px 6px}
     </div>
   </div>
 <nav class="top-navigation" aria-label="單元翻頁"><button id="prevBtn" aria-label="上一頁">← 上一頁</button><span id="navCount" aria-live="polite">1 / 10</span><button id="nextBtn" aria-label="下一頁">下一頁 →</button></nav>
-  <div class="top-actions"><button id="toggleMenuBtn" aria-controls="sidebar" aria-expanded="false">☰ 目錄</button>
+  <div class="top-actions">
+    <a class="measurement-link" href="./FET_接腳量測實作.html">BS170 接腳量測 →</a>
+    <button id="toggleMenuBtn" aria-controls="sidebar" aria-expanded="false">☰ 目錄</button>
     <button id="toggleValuesBtn" title="快捷鍵 V：切換顯示進階互導 gm、導通電阻與偏壓細節">⚡ 顯示電氣數值</button>
     <button id="editModeBtn" title="切換右側教學文字編輯模式">✎ 編輯說明</button>
     <button id="saveHtmlBtn" hidden class="primary" title="將修改後的教學說明匯出為新 HTML">💾 匯出更新 HTML</button>
